@@ -13,6 +13,13 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
+class BrewTurnStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    BREW_TURN_STATUS_UNSPECIFIED: _ClassVar[BrewTurnStatus]
+    BREW_TURN_STATUS_PLANNED: _ClassVar[BrewTurnStatus]
+    BREW_TURN_STATUS_BREWING: _ClassVar[BrewTurnStatus]
+    BREW_TURN_STATUS_DONE: _ClassVar[BrewTurnStatus]
+
 class WineStyleType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     WINE_STYLE_TYPE_UNSPECIFIED: _ClassVar[WineStyleType]
@@ -49,6 +56,10 @@ class GrowthModel(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     GROWTH_MODEL_BRAUKAISER: _ClassVar[GrowthModel]
     GROWTH_MODEL_C_WHITE_NO_AGITATION: _ClassVar[GrowthModel]
     GROWTH_MODEL_C_WHITE_SHAKING: _ClassVar[GrowthModel]
+BREW_TURN_STATUS_UNSPECIFIED: BrewTurnStatus
+BREW_TURN_STATUS_PLANNED: BrewTurnStatus
+BREW_TURN_STATUS_BREWING: BrewTurnStatus
+BREW_TURN_STATUS_DONE: BrewTurnStatus
 WINE_STYLE_TYPE_UNSPECIFIED: WineStyleType
 WINE_STYLE_TYPE_RED: WineStyleType
 WINE_STYLE_TYPE_WHITE: WineStyleType
@@ -73,44 +84,114 @@ GROWTH_MODEL_C_WHITE_NO_AGITATION: GrowthModel
 GROWTH_MODEL_C_WHITE_SHAKING: GrowthModel
 
 class Batch(_message.Message):
-    __slots__ = ("id", "recipe_id", "name", "batch", "date", "status", "brew_step", "equipment", "starters", "water_adjustment_strategy", "mash_acid_additions", "fermentation_profile", "measurements", "estimates", "logs", "notes", "rating", "wine_style")
+    __slots__ = ("id", "recipe_id", "name", "batch", "date", "status", "equipment", "starters", "water_adjustment_strategy", "fermentation_profile", "measurements", "logs", "notes", "rating", "wine_style", "vessel_uses", "turns", "transfers")
     ID_FIELD_NUMBER: _ClassVar[int]
     RECIPE_ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     BATCH_FIELD_NUMBER: _ClassVar[int]
     DATE_FIELD_NUMBER: _ClassVar[int]
     STATUS_FIELD_NUMBER: _ClassVar[int]
-    BREW_STEP_FIELD_NUMBER: _ClassVar[int]
     EQUIPMENT_FIELD_NUMBER: _ClassVar[int]
     STARTERS_FIELD_NUMBER: _ClassVar[int]
     WATER_ADJUSTMENT_STRATEGY_FIELD_NUMBER: _ClassVar[int]
-    MASH_ACID_ADDITIONS_FIELD_NUMBER: _ClassVar[int]
     FERMENTATION_PROFILE_FIELD_NUMBER: _ClassVar[int]
     MEASUREMENTS_FIELD_NUMBER: _ClassVar[int]
-    ESTIMATES_FIELD_NUMBER: _ClassVar[int]
     LOGS_FIELD_NUMBER: _ClassVar[int]
     NOTES_FIELD_NUMBER: _ClassVar[int]
     RATING_FIELD_NUMBER: _ClassVar[int]
     WINE_STYLE_FIELD_NUMBER: _ClassVar[int]
+    VESSEL_USES_FIELD_NUMBER: _ClassVar[int]
+    TURNS_FIELD_NUMBER: _ClassVar[int]
+    TRANSFERS_FIELD_NUMBER: _ClassVar[int]
     id: str
     recipe_id: str
     name: str
     batch: int
     date: _timestamp_pb2.Timestamp
     status: BatchStatusType
-    brew_step: int
     equipment: _equipment_pb2.EquipmentType
     starters: _containers.RepeatedCompositeFieldContainer[Starter]
     water_adjustment_strategy: WaterAdjustmentStrategyType
-    mash_acid_additions: _containers.RepeatedCompositeFieldContainer[MashAcidAddition]
     fermentation_profile: FermentationProfile
     measurements: Measurements
-    estimates: Estimates
     logs: _containers.RepeatedCompositeFieldContainer[Log]
     notes: str
     rating: float
     wine_style: WineStyleType
-    def __init__(self, id: _Optional[str] = ..., recipe_id: _Optional[str] = ..., name: _Optional[str] = ..., batch: _Optional[int] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., brew_step: _Optional[int] = ..., equipment: _Optional[_Union[_equipment_pb2.EquipmentType, _Mapping]] = ..., starters: _Optional[_Iterable[_Union[Starter, _Mapping]]] = ..., water_adjustment_strategy: _Optional[_Union[WaterAdjustmentStrategyType, str]] = ..., mash_acid_additions: _Optional[_Iterable[_Union[MashAcidAddition, _Mapping]]] = ..., fermentation_profile: _Optional[_Union[FermentationProfile, _Mapping]] = ..., measurements: _Optional[_Union[Measurements, _Mapping]] = ..., estimates: _Optional[_Union[Estimates, _Mapping]] = ..., logs: _Optional[_Iterable[_Union[Log, _Mapping]]] = ..., notes: _Optional[str] = ..., rating: _Optional[float] = ..., wine_style: _Optional[_Union[WineStyleType, str]] = ...) -> None: ...
+    vessel_uses: _containers.RepeatedCompositeFieldContainer[_equipment_pb2.VesselUse]
+    turns: _containers.RepeatedCompositeFieldContainer[BrewTurn]
+    transfers: _containers.RepeatedCompositeFieldContainer[VesselTransfer]
+    def __init__(self, id: _Optional[str] = ..., recipe_id: _Optional[str] = ..., name: _Optional[str] = ..., batch: _Optional[int] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., equipment: _Optional[_Union[_equipment_pb2.EquipmentType, _Mapping]] = ..., starters: _Optional[_Iterable[_Union[Starter, _Mapping]]] = ..., water_adjustment_strategy: _Optional[_Union[WaterAdjustmentStrategyType, str]] = ..., fermentation_profile: _Optional[_Union[FermentationProfile, _Mapping]] = ..., measurements: _Optional[_Union[Measurements, _Mapping]] = ..., logs: _Optional[_Iterable[_Union[Log, _Mapping]]] = ..., notes: _Optional[str] = ..., rating: _Optional[float] = ..., wine_style: _Optional[_Union[WineStyleType, str]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping]]] = ..., turns: _Optional[_Iterable[_Union[BrewTurn, _Mapping]]] = ..., transfers: _Optional[_Iterable[_Union[VesselTransfer, _Mapping]]] = ...) -> None: ...
+
+class BrewTurn(_message.Message):
+    __slots__ = ("id", "brew_date", "vessel_uses", "brew_step", "measurements", "status", "mash_acid_additions", "estimates")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    BREW_DATE_FIELD_NUMBER: _ClassVar[int]
+    VESSEL_USES_FIELD_NUMBER: _ClassVar[int]
+    BREW_STEP_FIELD_NUMBER: _ClassVar[int]
+    MEASUREMENTS_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    MASH_ACID_ADDITIONS_FIELD_NUMBER: _ClassVar[int]
+    ESTIMATES_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    brew_date: _timestamp_pb2.Timestamp
+    vessel_uses: _containers.RepeatedCompositeFieldContainer[_equipment_pb2.VesselUse]
+    brew_step: int
+    measurements: BrewTurnMeasurements
+    status: BrewTurnStatus
+    mash_acid_additions: _containers.RepeatedCompositeFieldContainer[MashAcidAddition]
+    estimates: Estimates
+    def __init__(self, id: _Optional[str] = ..., brew_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping]]] = ..., brew_step: _Optional[int] = ..., measurements: _Optional[_Union[BrewTurnMeasurements, _Mapping]] = ..., status: _Optional[_Union[BrewTurnStatus, str]] = ..., mash_acid_additions: _Optional[_Iterable[_Union[MashAcidAddition, _Mapping]]] = ..., estimates: _Optional[_Union[Estimates, _Mapping]] = ...) -> None: ...
+
+class BrewTurnMeasurements(_message.Message):
+    __slots__ = ("boil_volume", "pre_boil_volume", "post_boil_kettle_volume", "boil_off_per_hour", "fermenter_volume", "first_wort_gravity", "pre_boil_gravity", "post_boil_gravity", "original_gravity", "conversion_efficiency", "lauter_efficiency", "mash_efficiency", "brewhouse_efficiency", "mash_ph", "boil_time")
+    BOIL_VOLUME_FIELD_NUMBER: _ClassVar[int]
+    PRE_BOIL_VOLUME_FIELD_NUMBER: _ClassVar[int]
+    POST_BOIL_KETTLE_VOLUME_FIELD_NUMBER: _ClassVar[int]
+    BOIL_OFF_PER_HOUR_FIELD_NUMBER: _ClassVar[int]
+    FERMENTER_VOLUME_FIELD_NUMBER: _ClassVar[int]
+    FIRST_WORT_GRAVITY_FIELD_NUMBER: _ClassVar[int]
+    PRE_BOIL_GRAVITY_FIELD_NUMBER: _ClassVar[int]
+    POST_BOIL_GRAVITY_FIELD_NUMBER: _ClassVar[int]
+    ORIGINAL_GRAVITY_FIELD_NUMBER: _ClassVar[int]
+    CONVERSION_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
+    LAUTER_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
+    MASH_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
+    BREWHOUSE_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
+    MASH_PH_FIELD_NUMBER: _ClassVar[int]
+    BOIL_TIME_FIELD_NUMBER: _ClassVar[int]
+    boil_volume: _measureable_units_pb2.VolumeType
+    pre_boil_volume: _measureable_units_pb2.VolumeType
+    post_boil_kettle_volume: _measureable_units_pb2.VolumeType
+    boil_off_per_hour: _measureable_units_pb2.VolumeType
+    fermenter_volume: _measureable_units_pb2.VolumeType
+    first_wort_gravity: _measureable_units_pb2.GravityType
+    pre_boil_gravity: _measureable_units_pb2.GravityType
+    post_boil_gravity: _measureable_units_pb2.GravityType
+    original_gravity: _measureable_units_pb2.GravityType
+    conversion_efficiency: _measureable_units_pb2.PercentType
+    lauter_efficiency: _measureable_units_pb2.PercentType
+    mash_efficiency: _measureable_units_pb2.PercentType
+    brewhouse_efficiency: _measureable_units_pb2.PercentType
+    mash_ph: _measureable_units_pb2.AcidityType
+    boil_time: _measureable_units_pb2.TimeType
+    def __init__(self, boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., pre_boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., post_boil_kettle_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., boil_off_per_hour: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., fermenter_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., first_wort_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., pre_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., post_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., conversion_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., lauter_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., mash_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., brewhouse_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., mash_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., boil_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping]] = ...) -> None: ...
+
+class VesselTransfer(_message.Message):
+    __slots__ = ("id", "from_item_ids", "to_item_ids", "at", "volume", "loss")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    FROM_ITEM_IDS_FIELD_NUMBER: _ClassVar[int]
+    TO_ITEM_IDS_FIELD_NUMBER: _ClassVar[int]
+    AT_FIELD_NUMBER: _ClassVar[int]
+    VOLUME_FIELD_NUMBER: _ClassVar[int]
+    LOSS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    from_item_ids: _containers.RepeatedScalarFieldContainer[str]
+    to_item_ids: _containers.RepeatedScalarFieldContainer[str]
+    at: _timestamp_pb2.Timestamp
+    volume: _measureable_units_pb2.VolumeType
+    loss: _measureable_units_pb2.VolumeType
+    def __init__(self, id: _Optional[str] = ..., from_item_ids: _Optional[_Iterable[str]] = ..., to_item_ids: _Optional[_Iterable[str]] = ..., at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ...) -> None: ...
 
 class MashAcidAddition(_message.Message):
     __slots__ = ("id", "acid", "amount", "target_ph", "from_ph", "basis", "volume", "confirmed")
@@ -229,62 +310,36 @@ class FermentationProfile(_message.Message):
     def __init__(self, fermentation_start: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., bottling_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class Measurements(_message.Message):
-    __slots__ = ("boil_volume", "pre_boil_volume", "post_boil_kettle_volume", "batch_volume", "fermenter_volume", "fermenter_topup", "bottling_volume", "packaging_volume", "boil_off_per_hour", "first_wort_gravity", "pre_boil_gravity", "post_boil_gravity", "original_gravity", "final_gravity", "conversion_efficiency", "lauter_efficiency", "mash_efficiency", "brewhouse_efficiency", "alcohol_by_volume", "attenuation", "color", "bitterness", "mash_ph", "beer_ph", "boil_time", "carbonation_temperature", "titratable_acidity")
-    BOIL_VOLUME_FIELD_NUMBER: _ClassVar[int]
-    PRE_BOIL_VOLUME_FIELD_NUMBER: _ClassVar[int]
-    POST_BOIL_KETTLE_VOLUME_FIELD_NUMBER: _ClassVar[int]
+    __slots__ = ("batch_volume", "fermenter_volume", "fermenter_topup", "bottling_volume", "packaging_volume", "original_gravity", "final_gravity", "alcohol_by_volume", "attenuation", "color", "bitterness", "beer_ph", "carbonation_temperature", "titratable_acidity")
     BATCH_VOLUME_FIELD_NUMBER: _ClassVar[int]
     FERMENTER_VOLUME_FIELD_NUMBER: _ClassVar[int]
     FERMENTER_TOPUP_FIELD_NUMBER: _ClassVar[int]
     BOTTLING_VOLUME_FIELD_NUMBER: _ClassVar[int]
     PACKAGING_VOLUME_FIELD_NUMBER: _ClassVar[int]
-    BOIL_OFF_PER_HOUR_FIELD_NUMBER: _ClassVar[int]
-    FIRST_WORT_GRAVITY_FIELD_NUMBER: _ClassVar[int]
-    PRE_BOIL_GRAVITY_FIELD_NUMBER: _ClassVar[int]
-    POST_BOIL_GRAVITY_FIELD_NUMBER: _ClassVar[int]
     ORIGINAL_GRAVITY_FIELD_NUMBER: _ClassVar[int]
     FINAL_GRAVITY_FIELD_NUMBER: _ClassVar[int]
-    CONVERSION_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
-    LAUTER_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
-    MASH_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
-    BREWHOUSE_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
     ALCOHOL_BY_VOLUME_FIELD_NUMBER: _ClassVar[int]
     ATTENUATION_FIELD_NUMBER: _ClassVar[int]
     COLOR_FIELD_NUMBER: _ClassVar[int]
     BITTERNESS_FIELD_NUMBER: _ClassVar[int]
-    MASH_PH_FIELD_NUMBER: _ClassVar[int]
     BEER_PH_FIELD_NUMBER: _ClassVar[int]
-    BOIL_TIME_FIELD_NUMBER: _ClassVar[int]
     CARBONATION_TEMPERATURE_FIELD_NUMBER: _ClassVar[int]
     TITRATABLE_ACIDITY_FIELD_NUMBER: _ClassVar[int]
-    boil_volume: _measureable_units_pb2.VolumeType
-    pre_boil_volume: _measureable_units_pb2.VolumeType
-    post_boil_kettle_volume: _measureable_units_pb2.VolumeType
     batch_volume: _measureable_units_pb2.VolumeType
     fermenter_volume: _measureable_units_pb2.VolumeType
     fermenter_topup: _measureable_units_pb2.VolumeType
     bottling_volume: _measureable_units_pb2.VolumeType
     packaging_volume: _measureable_units_pb2.VolumeType
-    boil_off_per_hour: _measureable_units_pb2.VolumeType
-    first_wort_gravity: _measureable_units_pb2.GravityType
-    pre_boil_gravity: _measureable_units_pb2.GravityType
-    post_boil_gravity: _measureable_units_pb2.GravityType
     original_gravity: _measureable_units_pb2.GravityType
     final_gravity: _measureable_units_pb2.GravityType
-    conversion_efficiency: _measureable_units_pb2.PercentType
-    lauter_efficiency: _measureable_units_pb2.PercentType
-    mash_efficiency: _measureable_units_pb2.PercentType
-    brewhouse_efficiency: _measureable_units_pb2.PercentType
     alcohol_by_volume: _measureable_units_pb2.PercentType
     attenuation: _measureable_units_pb2.PercentType
     color: _measureable_units_pb2.ColorType
     bitterness: _measureable_units_pb2.BitternessType
-    mash_ph: _measureable_units_pb2.AcidityType
     beer_ph: _measureable_units_pb2.AcidityType
-    boil_time: _measureable_units_pb2.TimeType
     carbonation_temperature: _measureable_units_pb2.TemperatureType
     titratable_acidity: _measureable_units_pb2.TitratableAcidityType
-    def __init__(self, boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., pre_boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., post_boil_kettle_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., batch_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., fermenter_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., fermenter_topup: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., bottling_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., packaging_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., boil_off_per_hour: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., first_wort_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., pre_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., post_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., final_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., conversion_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., lauter_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., mash_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., brewhouse_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., alcohol_by_volume: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., attenuation: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping]] = ..., bitterness: _Optional[_Union[_measureable_units_pb2.BitternessType, _Mapping]] = ..., mash_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., beer_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., boil_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping]] = ..., carbonation_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., titratable_acidity: _Optional[_Union[_measureable_units_pb2.TitratableAcidityType, _Mapping]] = ...) -> None: ...
+    def __init__(self, batch_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., fermenter_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., fermenter_topup: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., bottling_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., packaging_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., final_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., alcohol_by_volume: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., attenuation: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping]] = ..., bitterness: _Optional[_Union[_measureable_units_pb2.BitternessType, _Mapping]] = ..., beer_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., carbonation_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., titratable_acidity: _Optional[_Union[_measureable_units_pb2.TitratableAcidityType, _Mapping]] = ...) -> None: ...
 
 class Estimates(_message.Message):
     __slots__ = ("pre_boil_volume", "pre_boil_gravity", "bitterness", "mash_ph", "mash_ph_model")

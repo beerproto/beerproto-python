@@ -68,6 +68,16 @@ class EquipmentItemType(_message.Message):
     transfer_loss: _measureable_units_pb2.VolumeType
     def __init__(self, base: _Optional[_Union[EquipmentBase, _Mapping]] = ..., id: _Optional[str] = ..., notes: _Optional[str] = ..., boil_rate_per_hour: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., drain_rate_per_minute: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., specific_heat: _Optional[_Union[_measureable_units_pb2.SpecificHeatType, _Mapping]] = ..., grain_absorption_rate: _Optional[_Union[_measureable_units_pb2.SpecificVolumeType, _Mapping]] = ..., weight: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., transfer_loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ...) -> None: ...
 
+class VesselUse(_message.Message):
+    __slots__ = ("item_id", "job", "volume")
+    ITEM_ID_FIELD_NUMBER: _ClassVar[int]
+    JOB_FIELD_NUMBER: _ClassVar[int]
+    VOLUME_FIELD_NUMBER: _ClassVar[int]
+    item_id: str
+    job: EquipmentBaseForm
+    volume: _measureable_units_pb2.VolumeType
+    def __init__(self, item_id: _Optional[str] = ..., job: _Optional[_Union[EquipmentBaseForm, str]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ...) -> None: ...
+
 class EquipmentType(_message.Message):
     __slots__ = ("id", "name", "equipment_items", "brewhouse_efficiency")
     ID_FIELD_NUMBER: _ClassVar[int]
