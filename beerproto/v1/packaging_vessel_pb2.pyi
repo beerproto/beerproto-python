@@ -23,6 +23,7 @@ class PackagingVesselUnit(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     PACKAGING_VESSEL_UNIT_FIRKIN: _ClassVar[PackagingVesselUnit]
     PACKAGING_VESSEL_UNIT_OTHER: _ClassVar[PackagingVesselUnit]
     PACKAGING_VESSEL_UNIT_CAN: _ClassVar[PackagingVesselUnit]
+    PACKAGING_VESSEL_UNIT_BARREL: _ClassVar[PackagingVesselUnit]
 
 class CarbonationStep(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -39,6 +40,7 @@ PACKAGING_VESSEL_UNIT_TANK: PackagingVesselUnit
 PACKAGING_VESSEL_UNIT_FIRKIN: PackagingVesselUnit
 PACKAGING_VESSEL_UNIT_OTHER: PackagingVesselUnit
 PACKAGING_VESSEL_UNIT_CAN: PackagingVesselUnit
+PACKAGING_VESSEL_UNIT_BARREL: PackagingVesselUnit
 CARBONATION_STEP_UNSPECIFIED: CarbonationStep
 CARBONATION_STEP_FORCE_CARBONATION: CarbonationStep
 CARBONATION_STEP_PRIMING: CarbonationStep
