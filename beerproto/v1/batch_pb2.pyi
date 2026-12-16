@@ -9,7 +9,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -121,7 +121,7 @@ class Batch(_message.Message):
     vessel_uses: _containers.RepeatedCompositeFieldContainer[_equipment_pb2.VesselUse]
     turns: _containers.RepeatedCompositeFieldContainer[BrewTurn]
     transfers: _containers.RepeatedCompositeFieldContainer[VesselTransfer]
-    def __init__(self, id: _Optional[str] = ..., recipe_id: _Optional[str] = ..., name: _Optional[str] = ..., batch: _Optional[int] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., equipment: _Optional[_Union[_equipment_pb2.EquipmentType, _Mapping]] = ..., starters: _Optional[_Iterable[_Union[Starter, _Mapping]]] = ..., water_adjustment_strategy: _Optional[_Union[WaterAdjustmentStrategyType, str]] = ..., fermentation_profile: _Optional[_Union[FermentationProfile, _Mapping]] = ..., measurements: _Optional[_Union[Measurements, _Mapping]] = ..., logs: _Optional[_Iterable[_Union[Log, _Mapping]]] = ..., notes: _Optional[str] = ..., rating: _Optional[float] = ..., wine_style: _Optional[_Union[WineStyleType, str]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping]]] = ..., turns: _Optional[_Iterable[_Union[BrewTurn, _Mapping]]] = ..., transfers: _Optional[_Iterable[_Union[VesselTransfer, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., recipe_id: _Optional[str] = ..., name: _Optional[str] = ..., batch: _Optional[int] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., equipment: _Optional[_Union[_equipment_pb2.EquipmentType, _Mapping[_Any, _Any]]] = ..., starters: _Optional[_Iterable[_Union[Starter, _Mapping[_Any, _Any]]]] = ..., water_adjustment_strategy: _Optional[_Union[WaterAdjustmentStrategyType, str]] = ..., fermentation_profile: _Optional[_Union[FermentationProfile, _Mapping[_Any, _Any]]] = ..., measurements: _Optional[_Union[Measurements, _Mapping[_Any, _Any]]] = ..., logs: _Optional[_Iterable[_Union[Log, _Mapping[_Any, _Any]]]] = ..., notes: _Optional[str] = ..., rating: _Optional[float] = ..., wine_style: _Optional[_Union[WineStyleType, str]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping[_Any, _Any]]]] = ..., turns: _Optional[_Iterable[_Union[BrewTurn, _Mapping[_Any, _Any]]]] = ..., transfers: _Optional[_Iterable[_Union[VesselTransfer, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class BrewTurn(_message.Message):
     __slots__ = ("id", "brew_date", "vessel_uses", "brew_step", "measurements", "status", "mash_acid_additions", "estimates")
@@ -141,7 +141,7 @@ class BrewTurn(_message.Message):
     status: BrewTurnStatus
     mash_acid_additions: _containers.RepeatedCompositeFieldContainer[MashAcidAddition]
     estimates: Estimates
-    def __init__(self, id: _Optional[str] = ..., brew_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping]]] = ..., brew_step: _Optional[int] = ..., measurements: _Optional[_Union[BrewTurnMeasurements, _Mapping]] = ..., status: _Optional[_Union[BrewTurnStatus, str]] = ..., mash_acid_additions: _Optional[_Iterable[_Union[MashAcidAddition, _Mapping]]] = ..., estimates: _Optional[_Union[Estimates, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., brew_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping[_Any, _Any]]]] = ..., brew_step: _Optional[int] = ..., measurements: _Optional[_Union[BrewTurnMeasurements, _Mapping[_Any, _Any]]] = ..., status: _Optional[_Union[BrewTurnStatus, str]] = ..., mash_acid_additions: _Optional[_Iterable[_Union[MashAcidAddition, _Mapping[_Any, _Any]]]] = ..., estimates: _Optional[_Union[Estimates, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class BrewTurnMeasurements(_message.Message):
     __slots__ = ("boil_volume", "pre_boil_volume", "post_boil_kettle_volume", "boil_off_per_hour", "fermenter_volume", "first_wort_gravity", "pre_boil_gravity", "post_boil_gravity", "original_gravity", "conversion_efficiency", "lauter_efficiency", "mash_efficiency", "brewhouse_efficiency", "mash_ph", "boil_time")
@@ -175,7 +175,7 @@ class BrewTurnMeasurements(_message.Message):
     brewhouse_efficiency: _measureable_units_pb2.PercentType
     mash_ph: _measureable_units_pb2.AcidityType
     boil_time: _measureable_units_pb2.TimeType
-    def __init__(self, boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., pre_boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., post_boil_kettle_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., boil_off_per_hour: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., fermenter_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., first_wort_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., pre_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., post_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., conversion_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., lauter_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., mash_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., brewhouse_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., mash_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., boil_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping]] = ...) -> None: ...
+    def __init__(self, boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., pre_boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., post_boil_kettle_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., boil_off_per_hour: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., fermenter_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., first_wort_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., pre_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., post_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., conversion_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., lauter_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., mash_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., brewhouse_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., mash_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., boil_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class VesselTransfer(_message.Message):
     __slots__ = ("id", "from_item_ids", "to_item_ids", "at", "volume", "loss")
@@ -191,7 +191,7 @@ class VesselTransfer(_message.Message):
     at: _timestamp_pb2.Timestamp
     volume: _measureable_units_pb2.VolumeType
     loss: _measureable_units_pb2.VolumeType
-    def __init__(self, id: _Optional[str] = ..., from_item_ids: _Optional[_Iterable[str]] = ..., to_item_ids: _Optional[_Iterable[str]] = ..., at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., from_item_ids: _Optional[_Iterable[str]] = ..., to_item_ids: _Optional[_Iterable[str]] = ..., at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class MashAcidAddition(_message.Message):
     __slots__ = ("id", "acid", "amount", "target_ph", "from_ph", "basis", "volume", "confirmed")
@@ -211,7 +211,7 @@ class MashAcidAddition(_message.Message):
     basis: MashAcidBasis
     volume: _measureable_units_pb2.VolumeType
     confirmed: _timestamp_pb2.Timestamp
-    def __init__(self, id: _Optional[str] = ..., acid: _Optional[_Union[_water_pb2.AcidType, str]] = ..., amount: _Optional[float] = ..., target_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., from_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., basis: _Optional[_Union[MashAcidBasis, str]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., confirmed: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., acid: _Optional[_Union[_water_pb2.AcidType, str]] = ..., amount: _Optional[float] = ..., target_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., from_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., basis: _Optional[_Union[MashAcidBasis, str]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., confirmed: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class Starter(_message.Message):
     __slots__ = ("id", "steps", "culture_id", "pitch_rate", "yeast_date", "pitch")
@@ -227,7 +227,7 @@ class Starter(_message.Message):
     pitch_rate: _measureable_units_pb2.PitchRateType
     yeast_date: _timestamp_pb2.Timestamp
     pitch: CulturePitchRate
-    def __init__(self, id: _Optional[str] = ..., steps: _Optional[_Iterable[_Union[StarterStep, _Mapping]]] = ..., culture_id: _Optional[str] = ..., pitch_rate: _Optional[_Union[_measureable_units_pb2.PitchRateType, _Mapping]] = ..., yeast_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., pitch: _Optional[_Union[CulturePitchRate, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., steps: _Optional[_Iterable[_Union[StarterStep, _Mapping[_Any, _Any]]]] = ..., culture_id: _Optional[str] = ..., pitch_rate: _Optional[_Union[_measureable_units_pb2.PitchRateType, _Mapping[_Any, _Any]]] = ..., yeast_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., pitch: _Optional[_Union[CulturePitchRate, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StarterStep(_message.Message):
     __slots__ = ("id", "starter_size", "gravity", "model")
@@ -239,7 +239,7 @@ class StarterStep(_message.Message):
     starter_size: _measureable_units_pb2.VolumeType
     gravity: _measureable_units_pb2.GravityType
     model: GrowthModel
-    def __init__(self, id: _Optional[str] = ..., starter_size: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., model: _Optional[_Union[GrowthModel, str]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., starter_size: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., model: _Optional[_Union[GrowthModel, str]] = ...) -> None: ...
 
 class StepRate(_message.Message):
     __slots__ = ("dme", "growth_rate", "ending_count", "pitch_rate")
@@ -251,7 +251,7 @@ class StepRate(_message.Message):
     growth_rate: float
     ending_count: _measureable_units_pb2.CellCountType
     pitch_rate: _measureable_units_pb2.PitchRateType
-    def __init__(self, dme: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., growth_rate: _Optional[float] = ..., ending_count: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping]] = ..., pitch_rate: _Optional[_Union[_measureable_units_pb2.PitchRateType, _Mapping]] = ...) -> None: ...
+    def __init__(self, dme: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., growth_rate: _Optional[float] = ..., ending_count: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping[_Any, _Any]]] = ..., pitch_rate: _Optional[_Union[_measureable_units_pb2.PitchRateType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class CulturePitchRate(_message.Message):
     __slots__ = ("target_pitch_rate_cells", "cells_available", "difference", "pitch_rate_as_is", "viability")
@@ -265,7 +265,7 @@ class CulturePitchRate(_message.Message):
     difference: _measureable_units_pb2.CellCountType
     pitch_rate_as_is: _measureable_units_pb2.PitchRateType
     viability: _measureable_units_pb2.PercentType
-    def __init__(self, target_pitch_rate_cells: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping]] = ..., cells_available: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping]] = ..., difference: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping]] = ..., pitch_rate_as_is: _Optional[_Union[_measureable_units_pb2.PitchRateType, _Mapping]] = ..., viability: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ...) -> None: ...
+    def __init__(self, target_pitch_rate_cells: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping[_Any, _Any]]] = ..., cells_available: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping[_Any, _Any]]] = ..., difference: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping[_Any, _Any]]] = ..., pitch_rate_as_is: _Optional[_Union[_measureable_units_pb2.PitchRateType, _Mapping[_Any, _Any]]] = ..., viability: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class Log(_message.Message):
     __slots__ = ("id", "date", "notes", "status", "gravity", "temperature", "taste")
@@ -283,7 +283,7 @@ class Log(_message.Message):
     gravity: _measureable_units_pb2.GravityType
     temperature: _measureable_units_pb2.TemperatureType
     taste: Taste
-    def __init__(self, id: _Optional[str] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., notes: _Optional[str] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., taste: _Optional[_Union[Taste, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., notes: _Optional[str] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., taste: _Optional[_Union[Taste, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class Taste(_message.Message):
     __slots__ = ("rating", "notes", "bitterness", "sweetness", "body", "aroma")
@@ -307,7 +307,7 @@ class FermentationProfile(_message.Message):
     BOTTLING_DATE_FIELD_NUMBER: _ClassVar[int]
     fermentation_start: _timestamp_pb2.Timestamp
     bottling_date: _timestamp_pb2.Timestamp
-    def __init__(self, fermentation_start: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., bottling_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    def __init__(self, fermentation_start: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., bottling_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class Measurements(_message.Message):
     __slots__ = ("batch_volume", "fermenter_volume", "fermenter_topup", "bottling_volume", "packaging_volume", "original_gravity", "final_gravity", "alcohol_by_volume", "attenuation", "color", "bitterness", "beer_ph", "carbonation_temperature", "titratable_acidity")
@@ -339,7 +339,7 @@ class Measurements(_message.Message):
     beer_ph: _measureable_units_pb2.AcidityType
     carbonation_temperature: _measureable_units_pb2.TemperatureType
     titratable_acidity: _measureable_units_pb2.TitratableAcidityType
-    def __init__(self, batch_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., fermenter_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., fermenter_topup: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., bottling_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., packaging_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., final_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., alcohol_by_volume: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., attenuation: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping]] = ..., bitterness: _Optional[_Union[_measureable_units_pb2.BitternessType, _Mapping]] = ..., beer_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., carbonation_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., titratable_acidity: _Optional[_Union[_measureable_units_pb2.TitratableAcidityType, _Mapping]] = ...) -> None: ...
+    def __init__(self, batch_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., fermenter_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., fermenter_topup: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., bottling_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., packaging_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., final_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., alcohol_by_volume: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., attenuation: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping[_Any, _Any]]] = ..., bitterness: _Optional[_Union[_measureable_units_pb2.BitternessType, _Mapping[_Any, _Any]]] = ..., beer_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., carbonation_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., titratable_acidity: _Optional[_Union[_measureable_units_pb2.TitratableAcidityType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class Estimates(_message.Message):
     __slots__ = ("pre_boil_volume", "pre_boil_gravity", "bitterness", "mash_ph", "mash_ph_model")
@@ -353,4 +353,4 @@ class Estimates(_message.Message):
     bitterness: _measureable_units_pb2.BitternessType
     mash_ph: _measureable_units_pb2.AcidityType
     mash_ph_model: _water_pb2.MashPhModel
-    def __init__(self, pre_boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., pre_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., bitterness: _Optional[_Union[_measureable_units_pb2.BitternessType, _Mapping]] = ..., mash_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., mash_ph_model: _Optional[_Union[_water_pb2.MashPhModel, str]] = ...) -> None: ...
+    def __init__(self, pre_boil_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., pre_boil_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., bitterness: _Optional[_Union[_measureable_units_pb2.BitternessType, _Mapping[_Any, _Any]]] = ..., mash_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., mash_ph_model: _Optional[_Union[_water_pb2.MashPhModel, str]] = ...) -> None: ...

@@ -10,7 +10,7 @@ from google.protobuf.internal import python_message as _python_message
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -31,13 +31,13 @@ IGNORE_ALWAYS: Ignore
 KNOWN_REGEX_UNSPECIFIED: KnownRegex
 KNOWN_REGEX_HTTP_HEADER_NAME: KnownRegex
 KNOWN_REGEX_HTTP_HEADER_VALUE: KnownRegex
-MESSAGE_FIELD_NUMBER: _ClassVar[int]
+MESSAGE_FIELD_NUMBER: int
 message: _descriptor.FieldDescriptor
-ONEOF_FIELD_NUMBER: _ClassVar[int]
+ONEOF_FIELD_NUMBER: int
 oneof: _descriptor.FieldDescriptor
-FIELD_FIELD_NUMBER: _ClassVar[int]
+FIELD_FIELD_NUMBER: int
 field: _descriptor.FieldDescriptor
-PREDEFINED_FIELD_NUMBER: _ClassVar[int]
+PREDEFINED_FIELD_NUMBER: int
 predefined: _descriptor.FieldDescriptor
 
 class Rule(_message.Message):
@@ -58,7 +58,7 @@ class MessageRules(_message.Message):
     cel_expression: _containers.RepeatedScalarFieldContainer[str]
     cel: _containers.RepeatedCompositeFieldContainer[Rule]
     oneof: _containers.RepeatedCompositeFieldContainer[MessageOneofRule]
-    def __init__(self, cel_expression: _Optional[_Iterable[str]] = ..., cel: _Optional[_Iterable[_Union[Rule, _Mapping]]] = ..., oneof: _Optional[_Iterable[_Union[MessageOneofRule, _Mapping]]] = ...) -> None: ...
+    def __init__(self, cel_expression: _Optional[_Iterable[str]] = ..., cel: _Optional[_Iterable[_Union[Rule, _Mapping[_Any, _Any]]]] = ..., oneof: _Optional[_Iterable[_Union[MessageOneofRule, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class MessageOneofRule(_message.Message):
     __slots__ = ("fields", "required")
@@ -128,13 +128,13 @@ class FieldRules(_message.Message):
     duration: DurationRules
     field_mask: FieldMaskRules
     timestamp: TimestampRules
-    def __init__(self, cel_expression: _Optional[_Iterable[str]] = ..., cel: _Optional[_Iterable[_Union[Rule, _Mapping]]] = ..., required: _Optional[bool] = ..., ignore: _Optional[_Union[Ignore, str]] = ..., float: _Optional[_Union[FloatRules, _Mapping]] = ..., double: _Optional[_Union[DoubleRules, _Mapping]] = ..., int32: _Optional[_Union[Int32Rules, _Mapping]] = ..., int64: _Optional[_Union[Int64Rules, _Mapping]] = ..., uint32: _Optional[_Union[UInt32Rules, _Mapping]] = ..., uint64: _Optional[_Union[UInt64Rules, _Mapping]] = ..., sint32: _Optional[_Union[SInt32Rules, _Mapping]] = ..., sint64: _Optional[_Union[SInt64Rules, _Mapping]] = ..., fixed32: _Optional[_Union[Fixed32Rules, _Mapping]] = ..., fixed64: _Optional[_Union[Fixed64Rules, _Mapping]] = ..., sfixed32: _Optional[_Union[SFixed32Rules, _Mapping]] = ..., sfixed64: _Optional[_Union[SFixed64Rules, _Mapping]] = ..., bool: _Optional[_Union[BoolRules, _Mapping]] = ..., string: _Optional[_Union[StringRules, _Mapping]] = ..., bytes: _Optional[_Union[BytesRules, _Mapping]] = ..., enum: _Optional[_Union[EnumRules, _Mapping]] = ..., repeated: _Optional[_Union[RepeatedRules, _Mapping]] = ..., map: _Optional[_Union[MapRules, _Mapping]] = ..., any: _Optional[_Union[AnyRules, _Mapping]] = ..., duration: _Optional[_Union[DurationRules, _Mapping]] = ..., field_mask: _Optional[_Union[FieldMaskRules, _Mapping]] = ..., timestamp: _Optional[_Union[TimestampRules, _Mapping]] = ...) -> None: ...
+    def __init__(self, cel_expression: _Optional[_Iterable[str]] = ..., cel: _Optional[_Iterable[_Union[Rule, _Mapping[_Any, _Any]]]] = ..., required: _Optional[bool] = ..., ignore: _Optional[_Union[Ignore, str]] = ..., float: _Optional[_Union[FloatRules, _Mapping[_Any, _Any]]] = ..., double: _Optional[_Union[DoubleRules, _Mapping[_Any, _Any]]] = ..., int32: _Optional[_Union[Int32Rules, _Mapping[_Any, _Any]]] = ..., int64: _Optional[_Union[Int64Rules, _Mapping[_Any, _Any]]] = ..., uint32: _Optional[_Union[UInt32Rules, _Mapping[_Any, _Any]]] = ..., uint64: _Optional[_Union[UInt64Rules, _Mapping[_Any, _Any]]] = ..., sint32: _Optional[_Union[SInt32Rules, _Mapping[_Any, _Any]]] = ..., sint64: _Optional[_Union[SInt64Rules, _Mapping[_Any, _Any]]] = ..., fixed32: _Optional[_Union[Fixed32Rules, _Mapping[_Any, _Any]]] = ..., fixed64: _Optional[_Union[Fixed64Rules, _Mapping[_Any, _Any]]] = ..., sfixed32: _Optional[_Union[SFixed32Rules, _Mapping[_Any, _Any]]] = ..., sfixed64: _Optional[_Union[SFixed64Rules, _Mapping[_Any, _Any]]] = ..., bool: _Optional[_Union[BoolRules, _Mapping[_Any, _Any]]] = ..., string: _Optional[_Union[StringRules, _Mapping[_Any, _Any]]] = ..., bytes: _Optional[_Union[BytesRules, _Mapping[_Any, _Any]]] = ..., enum: _Optional[_Union[EnumRules, _Mapping[_Any, _Any]]] = ..., repeated: _Optional[_Union[RepeatedRules, _Mapping[_Any, _Any]]] = ..., map: _Optional[_Union[MapRules, _Mapping[_Any, _Any]]] = ..., any: _Optional[_Union[AnyRules, _Mapping[_Any, _Any]]] = ..., duration: _Optional[_Union[DurationRules, _Mapping[_Any, _Any]]] = ..., field_mask: _Optional[_Union[FieldMaskRules, _Mapping[_Any, _Any]]] = ..., timestamp: _Optional[_Union[TimestampRules, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class PredefinedRules(_message.Message):
     __slots__ = ("cel",)
     CEL_FIELD_NUMBER: _ClassVar[int]
     cel: _containers.RepeatedCompositeFieldContainer[Rule]
-    def __init__(self, cel: _Optional[_Iterable[_Union[Rule, _Mapping]]] = ...) -> None: ...
+    def __init__(self, cel: _Optional[_Iterable[_Union[Rule, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class FloatRules(_message.Message):
     __slots__ = ("const", "lt", "lte", "gt", "gte", "not_in", "finite", "example")
@@ -526,7 +526,7 @@ class RepeatedRules(_message.Message):
     max_items: int
     unique: bool
     items: FieldRules
-    def __init__(self, min_items: _Optional[int] = ..., max_items: _Optional[int] = ..., unique: _Optional[bool] = ..., items: _Optional[_Union[FieldRules, _Mapping]] = ...) -> None: ...
+    def __init__(self, min_items: _Optional[int] = ..., max_items: _Optional[int] = ..., unique: _Optional[bool] = ..., items: _Optional[_Union[FieldRules, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class MapRules(_message.Message):
     __slots__ = ("min_pairs", "max_pairs", "keys", "values")
@@ -539,7 +539,7 @@ class MapRules(_message.Message):
     max_pairs: int
     keys: FieldRules
     values: FieldRules
-    def __init__(self, min_pairs: _Optional[int] = ..., max_pairs: _Optional[int] = ..., keys: _Optional[_Union[FieldRules, _Mapping]] = ..., values: _Optional[_Union[FieldRules, _Mapping]] = ...) -> None: ...
+    def __init__(self, min_pairs: _Optional[int] = ..., max_pairs: _Optional[int] = ..., keys: _Optional[_Union[FieldRules, _Mapping[_Any, _Any]]] = ..., values: _Optional[_Union[FieldRules, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class AnyRules(_message.Message):
     __slots__ = ("not_in",)
@@ -566,7 +566,7 @@ class DurationRules(_message.Message):
     gte: _duration_pb2.Duration
     not_in: _containers.RepeatedCompositeFieldContainer[_duration_pb2.Duration]
     example: _containers.RepeatedCompositeFieldContainer[_duration_pb2.Duration]
-    def __init__(self, const: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., lt: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., lte: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., gt: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., gte: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., not_in: _Optional[_Iterable[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]] = ..., example: _Optional[_Iterable[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]]] = ..., **kwargs) -> None: ...
+    def __init__(self, const: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]] = ..., lt: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]] = ..., lte: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]] = ..., gt: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]] = ..., gte: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]] = ..., not_in: _Optional[_Iterable[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]] = ..., example: _Optional[_Iterable[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]]] = ..., **kwargs) -> None: ...
 
 class FieldMaskRules(_message.Message):
     __slots__ = ("const", "not_in", "example")
@@ -578,7 +578,7 @@ class FieldMaskRules(_message.Message):
     const: _field_mask_pb2.FieldMask
     not_in: _containers.RepeatedScalarFieldContainer[str]
     example: _containers.RepeatedCompositeFieldContainer[_field_mask_pb2.FieldMask]
-    def __init__(self, const: _Optional[_Union[_field_mask_pb2.FieldMask, _Mapping]] = ..., not_in: _Optional[_Iterable[str]] = ..., example: _Optional[_Iterable[_Union[_field_mask_pb2.FieldMask, _Mapping]]] = ..., **kwargs) -> None: ...
+    def __init__(self, const: _Optional[_Union[_field_mask_pb2.FieldMask, _Mapping[_Any, _Any]]] = ..., not_in: _Optional[_Iterable[str]] = ..., example: _Optional[_Iterable[_Union[_field_mask_pb2.FieldMask, _Mapping[_Any, _Any]]]] = ..., **kwargs) -> None: ...
 
 class TimestampRules(_message.Message):
     __slots__ = ("const", "lt", "lte", "lt_now", "gt", "gte", "gt_now", "within", "example")
@@ -601,13 +601,13 @@ class TimestampRules(_message.Message):
     gt_now: bool
     within: _duration_pb2.Duration
     example: _containers.RepeatedCompositeFieldContainer[_timestamp_pb2.Timestamp]
-    def __init__(self, const: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., lt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., lte: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., lt_now: _Optional[bool] = ..., gt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., gte: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., gt_now: _Optional[bool] = ..., within: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., example: _Optional[_Iterable[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]]] = ...) -> None: ...
+    def __init__(self, const: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., lt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., lte: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., lt_now: _Optional[bool] = ..., gt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., gte: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., gt_now: _Optional[bool] = ..., within: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping[_Any, _Any]]] = ..., example: _Optional[_Iterable[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class Violations(_message.Message):
     __slots__ = ("violations",)
     VIOLATIONS_FIELD_NUMBER: _ClassVar[int]
     violations: _containers.RepeatedCompositeFieldContainer[Violation]
-    def __init__(self, violations: _Optional[_Iterable[_Union[Violation, _Mapping]]] = ...) -> None: ...
+    def __init__(self, violations: _Optional[_Iterable[_Union[Violation, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class Violation(_message.Message):
     __slots__ = ("field", "rule", "rule_id", "message", "for_key")
@@ -621,13 +621,13 @@ class Violation(_message.Message):
     rule_id: str
     message: str
     for_key: bool
-    def __init__(self, field: _Optional[_Union[FieldPath, _Mapping]] = ..., rule: _Optional[_Union[FieldPath, _Mapping]] = ..., rule_id: _Optional[str] = ..., message: _Optional[str] = ..., for_key: _Optional[bool] = ...) -> None: ...
+    def __init__(self, field: _Optional[_Union[FieldPath, _Mapping[_Any, _Any]]] = ..., rule: _Optional[_Union[FieldPath, _Mapping[_Any, _Any]]] = ..., rule_id: _Optional[str] = ..., message: _Optional[str] = ..., for_key: _Optional[bool] = ...) -> None: ...
 
 class FieldPath(_message.Message):
     __slots__ = ("elements",)
     ELEMENTS_FIELD_NUMBER: _ClassVar[int]
     elements: _containers.RepeatedCompositeFieldContainer[FieldPathElement]
-    def __init__(self, elements: _Optional[_Iterable[_Union[FieldPathElement, _Mapping]]] = ...) -> None: ...
+    def __init__(self, elements: _Optional[_Iterable[_Union[FieldPathElement, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class FieldPathElement(_message.Message):
     __slots__ = ("field_number", "field_name", "field_type", "key_type", "value_type", "index", "bool_key", "int_key", "uint_key", "string_key")

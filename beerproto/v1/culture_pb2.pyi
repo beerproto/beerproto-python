@@ -9,7 +9,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -132,7 +132,7 @@ class CultureInformation(_message.Message):
     max_reuse: int
     pof: bool
     zymocide: Zymocide
-    def __init__(self, base: _Optional[_Union[CultureBase, _Mapping]] = ..., id: _Optional[str] = ..., temperature_range: _Optional[_Union[_measureable_units_pb2.TemperatureRangeType, _Mapping]] = ..., notes: _Optional[str] = ..., best_for: _Optional[str] = ..., inventory: _Optional[_Union[CultureInventoryType, _Mapping]] = ..., alcohol_tolerance: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., glucoamylase: _Optional[bool] = ..., type: _Optional[_Union[CultureBaseType, str]] = ..., flocculation: _Optional[_Union[QualitativeRangeUnit, str]] = ..., attenuation_range: _Optional[_Union[_measureable_units_pb2.PercentRangeType, _Mapping]] = ..., max_reuse: _Optional[int] = ..., pof: _Optional[bool] = ..., zymocide: _Optional[_Union[Zymocide, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[CultureBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., temperature_range: _Optional[_Union[_measureable_units_pb2.TemperatureRangeType, _Mapping[_Any, _Any]]] = ..., notes: _Optional[str] = ..., best_for: _Optional[str] = ..., inventory: _Optional[_Union[CultureInventoryType, _Mapping[_Any, _Any]]] = ..., alcohol_tolerance: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., glucoamylase: _Optional[bool] = ..., type: _Optional[_Union[CultureBaseType, str]] = ..., flocculation: _Optional[_Union[QualitativeRangeUnit, str]] = ..., attenuation_range: _Optional[_Union[_measureable_units_pb2.PercentRangeType, _Mapping[_Any, _Any]]] = ..., max_reuse: _Optional[int] = ..., pof: _Optional[bool] = ..., zymocide: _Optional[_Union[Zymocide, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class CultureAdditionType(_message.Message):
     __slots__ = ("base", "id", "cell_count_billions", "times_cultured", "type", "attenuation", "timing", "mass", "unit", "volume", "unit_price")
@@ -158,13 +158,13 @@ class CultureAdditionType(_message.Message):
     unit: _measureable_units_pb2.UnitType
     volume: _measureable_units_pb2.VolumeType
     unit_price: _measureable_units_pb2.PriceType
-    def __init__(self, base: _Optional[_Union[CultureBase, _Mapping]] = ..., id: _Optional[str] = ..., cell_count_billions: _Optional[int] = ..., times_cultured: _Optional[int] = ..., type: _Optional[_Union[CultureBaseType, str]] = ..., attenuation: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., timing: _Optional[_Union[_timing_pb2.TimingType, _Mapping]] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., unit: _Optional[_Union[_measureable_units_pb2.UnitType, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[CultureBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., cell_count_billions: _Optional[int] = ..., times_cultured: _Optional[int] = ..., type: _Optional[_Union[CultureBaseType, str]] = ..., attenuation: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., timing: _Optional[_Union[_timing_pb2.TimingType, _Mapping[_Any, _Any]]] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., unit: _Optional[_Union[_measureable_units_pb2.UnitType, _Mapping[_Any, _Any]]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class CultureInventoryType(_message.Message):
     __slots__ = ("lots",)
     LOTS_FIELD_NUMBER: _ClassVar[int]
     lots: _containers.RepeatedCompositeFieldContainer[CultureLotType]
-    def __init__(self, lots: _Optional[_Iterable[_Union[CultureLotType, _Mapping]]] = ...) -> None: ...
+    def __init__(self, lots: _Optional[_Iterable[_Union[CultureLotType, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class CultureLotType(_message.Message):
     __slots__ = ("id", "lot_code", "received_on", "note", "dry", "liquid", "liquid_packs", "slant", "culture", "manufacture_date", "generation", "best_before", "unit_price")
@@ -194,7 +194,7 @@ class CultureLotType(_message.Message):
     generation: int
     best_before: _timestamp_pb2.Timestamp
     unit_price: _measureable_units_pb2.PriceType
-    def __init__(self, id: _Optional[str] = ..., lot_code: _Optional[str] = ..., received_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., note: _Optional[str] = ..., dry: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., liquid: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., liquid_packs: _Optional[_Union[_measureable_units_pb2.UnitType, _Mapping]] = ..., slant: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., culture: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., manufacture_date: _Optional[str] = ..., generation: _Optional[int] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., lot_code: _Optional[str] = ..., received_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., note: _Optional[str] = ..., dry: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., liquid: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., liquid_packs: _Optional[_Union[_measureable_units_pb2.UnitType, _Mapping[_Any, _Any]]] = ..., slant: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., culture: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., manufacture_date: _Optional[str] = ..., generation: _Optional[int] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class Zymocide(_message.Message):
     __slots__ = ("no1", "no2", "no28", "klus", "neutral")

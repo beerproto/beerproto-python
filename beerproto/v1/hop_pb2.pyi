@@ -9,7 +9,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -82,7 +82,7 @@ class HopVarietyBase(_message.Message):
     alpha_acid: _measureable_units_pb2.PercentType
     beta_acid: _measureable_units_pb2.PercentType
     percent_lost: _measureable_units_pb2.PercentType
-    def __init__(self, name: _Optional[str] = ..., producer: _Optional[str] = ..., product_id: _Optional[str] = ..., origin: _Optional[str] = ..., year: _Optional[str] = ..., form: _Optional[_Union[HopVarietyBaseForm, str]] = ..., alpha_acid: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., beta_acid: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., percent_lost: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ...) -> None: ...
+    def __init__(self, name: _Optional[str] = ..., producer: _Optional[str] = ..., product_id: _Optional[str] = ..., origin: _Optional[str] = ..., year: _Optional[str] = ..., form: _Optional[_Union[HopVarietyBaseForm, str]] = ..., alpha_acid: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., beta_acid: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., percent_lost: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class VarietyInformation(_message.Message):
     __slots__ = ("base", "id", "inventory", "type", "oil_content", "percent_lost", "substitutes", "notes")
@@ -102,7 +102,7 @@ class VarietyInformation(_message.Message):
     percent_lost: _measureable_units_pb2.PercentType
     substitutes: str
     notes: str
-    def __init__(self, base: _Optional[_Union[HopVarietyBase, _Mapping]] = ..., id: _Optional[str] = ..., inventory: _Optional[_Union[HopInventoryType, _Mapping]] = ..., type: _Optional[_Union[VarietyInformationType, str]] = ..., oil_content: _Optional[_Union[OilContentType, _Mapping]] = ..., percent_lost: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., substitutes: _Optional[str] = ..., notes: _Optional[str] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[HopVarietyBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., inventory: _Optional[_Union[HopInventoryType, _Mapping[_Any, _Any]]] = ..., type: _Optional[_Union[VarietyInformationType, str]] = ..., oil_content: _Optional[_Union[OilContentType, _Mapping[_Any, _Any]]] = ..., percent_lost: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., substitutes: _Optional[str] = ..., notes: _Optional[str] = ...) -> None: ...
 
 class HopAdditionType(_message.Message):
     __slots__ = ("base", "id", "timing", "mass", "volume", "unit_price")
@@ -118,7 +118,7 @@ class HopAdditionType(_message.Message):
     mass: _measureable_units_pb2.MassType
     volume: _measureable_units_pb2.VolumeType
     unit_price: _measureable_units_pb2.PriceType
-    def __init__(self, base: _Optional[_Union[HopVarietyBase, _Mapping]] = ..., id: _Optional[str] = ..., timing: _Optional[_Union[_timing_pb2.TimingType, _Mapping]] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[HopVarietyBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., timing: _Optional[_Union[_timing_pb2.TimingType, _Mapping[_Any, _Any]]] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class IBUEstimateType(_message.Message):
     __slots__ = ("method",)
@@ -156,13 +156,13 @@ class OilContentType(_message.Message):
     humulene: _measureable_units_pb2.PercentType
     myrcene: _measureable_units_pb2.PercentType
     pinene: _measureable_units_pb2.PercentType
-    def __init__(self, polyphenols: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., total_oil_ml_per_100g: _Optional[float] = ..., farnesene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., limonene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., nerol: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., geraniol: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., b_pinene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., linalool: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., caryophyllene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., cohumulone: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., xanthohumol: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., humulene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., myrcene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., pinene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ...) -> None: ...
+    def __init__(self, polyphenols: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., total_oil_ml_per_100g: _Optional[float] = ..., farnesene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., limonene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., nerol: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., geraniol: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., b_pinene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., linalool: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., caryophyllene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., cohumulone: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., xanthohumol: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., humulene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., myrcene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., pinene: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class HopInventoryType(_message.Message):
     __slots__ = ("lots",)
     LOTS_FIELD_NUMBER: _ClassVar[int]
     lots: _containers.RepeatedCompositeFieldContainer[HopLotType]
-    def __init__(self, lots: _Optional[_Iterable[_Union[HopLotType, _Mapping]]] = ...) -> None: ...
+    def __init__(self, lots: _Optional[_Iterable[_Union[HopLotType, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class HopLotType(_message.Message):
     __slots__ = ("id", "lot_code", "received_on", "note", "mass", "volume", "best_before", "alpha_acid", "percent_lost", "unit_price")
@@ -186,4 +186,4 @@ class HopLotType(_message.Message):
     alpha_acid: _measureable_units_pb2.PercentType
     percent_lost: _measureable_units_pb2.PercentType
     unit_price: _measureable_units_pb2.PriceType
-    def __init__(self, id: _Optional[str] = ..., lot_code: _Optional[str] = ..., received_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., note: _Optional[str] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., alpha_acid: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., percent_lost: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., lot_code: _Optional[str] = ..., received_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., note: _Optional[str] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., alpha_acid: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., percent_lost: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping[_Any, _Any]]] = ...) -> None: ...

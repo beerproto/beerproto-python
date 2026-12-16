@@ -5,7 +5,7 @@ from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -21,4 +21,4 @@ class MashProcedureType(_message.Message):
     notes: str
     mash_steps: _containers.RepeatedCompositeFieldContainer[_mash_step_pb2.MashStepType]
     name: str
-    def __init__(self, id: _Optional[str] = ..., grain_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., notes: _Optional[str] = ..., mash_steps: _Optional[_Iterable[_Union[_mash_step_pb2.MashStepType, _Mapping]]] = ..., name: _Optional[str] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., grain_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., notes: _Optional[str] = ..., mash_steps: _Optional[_Iterable[_Union[_mash_step_pb2.MashStepType, _Mapping[_Any, _Any]]]] = ..., name: _Optional[str] = ...) -> None: ...

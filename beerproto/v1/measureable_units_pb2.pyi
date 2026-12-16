@@ -3,7 +3,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -542,7 +542,7 @@ class CarbonationRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: CarbonationType
     maximum: CarbonationType
-    def __init__(self, minimum: _Optional[_Union[CarbonationType, _Mapping]] = ..., maximum: _Optional[_Union[CarbonationType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[CarbonationType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[CarbonationType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class BitternessRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -550,7 +550,7 @@ class BitternessRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: BitternessType
     maximum: BitternessType
-    def __init__(self, minimum: _Optional[_Union[BitternessType, _Mapping]] = ..., maximum: _Optional[_Union[BitternessType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[BitternessType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[BitternessType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class TemperatureRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -558,7 +558,7 @@ class TemperatureRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: TemperatureType
     maximum: TemperatureType
-    def __init__(self, minimum: _Optional[_Union[TemperatureType, _Mapping]] = ..., maximum: _Optional[_Union[TemperatureType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[TemperatureType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[TemperatureType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ColorRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -566,7 +566,7 @@ class ColorRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: ColorType
     maximum: ColorType
-    def __init__(self, minimum: _Optional[_Union[ColorType, _Mapping]] = ..., maximum: _Optional[_Union[ColorType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[ColorType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[ColorType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class GravityRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -574,7 +574,7 @@ class GravityRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: GravityType
     maximum: GravityType
-    def __init__(self, minimum: _Optional[_Union[GravityType, _Mapping]] = ..., maximum: _Optional[_Union[GravityType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[GravityType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[GravityType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class PercentRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -582,7 +582,7 @@ class PercentRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: PercentType
     maximum: PercentType
-    def __init__(self, minimum: _Optional[_Union[PercentType, _Mapping]] = ..., maximum: _Optional[_Union[PercentType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[PercentType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[PercentType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class TimeRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -590,7 +590,7 @@ class TimeRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: TimeType
     maximum: TimeType
-    def __init__(self, minimum: _Optional[_Union[TimeType, _Mapping]] = ..., maximum: _Optional[_Union[TimeType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[TimeType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[TimeType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ViscosityRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -598,7 +598,7 @@ class ViscosityRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: ViscosityType
     maximum: ViscosityType
-    def __init__(self, minimum: _Optional[_Union[ViscosityType, _Mapping]] = ..., maximum: _Optional[_Union[ViscosityType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[ViscosityType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[ViscosityType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class DiastaticPowerRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -606,7 +606,7 @@ class DiastaticPowerRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: DiastaticPowerType
     maximum: DiastaticPowerType
-    def __init__(self, minimum: _Optional[_Union[DiastaticPowerType, _Mapping]] = ..., maximum: _Optional[_Union[DiastaticPowerType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[DiastaticPowerType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[DiastaticPowerType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class SpecificVolumeRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -614,7 +614,7 @@ class SpecificVolumeRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: SpecificVolumeType
     maximum: SpecificVolumeType
-    def __init__(self, minimum: _Optional[_Union[SpecificVolumeType, _Mapping]] = ..., maximum: _Optional[_Union[SpecificVolumeType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[SpecificVolumeType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[SpecificVolumeType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class AcidityRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -622,7 +622,7 @@ class AcidityRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: AcidityType
     maximum: AcidityType
-    def __init__(self, minimum: _Optional[_Union[AcidityType, _Mapping]] = ..., maximum: _Optional[_Union[AcidityType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[AcidityType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[AcidityType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ConcentrationRangeType(_message.Message):
     __slots__ = ("minimum", "maximum")
@@ -630,7 +630,7 @@ class ConcentrationRangeType(_message.Message):
     MAXIMUM_FIELD_NUMBER: _ClassVar[int]
     minimum: ConcentrationType
     maximum: ConcentrationType
-    def __init__(self, minimum: _Optional[_Union[ConcentrationType, _Mapping]] = ..., maximum: _Optional[_Union[ConcentrationType, _Mapping]] = ...) -> None: ...
+    def __init__(self, minimum: _Optional[_Union[ConcentrationType, _Mapping[_Any, _Any]]] = ..., maximum: _Optional[_Union[ConcentrationType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class RateType(_message.Message):
     __slots__ = ("value", "unit")
@@ -662,7 +662,7 @@ class EnzymeActivity(_message.Message):
     ACTIVITY_FIELD_NUMBER: _ClassVar[int]
     kind: EnzymeType
     activity: EnzymeActivityType
-    def __init__(self, kind: _Optional[_Union[EnzymeType, str]] = ..., activity: _Optional[_Union[EnzymeActivityType, _Mapping]] = ...) -> None: ...
+    def __init__(self, kind: _Optional[_Union[EnzymeType, str]] = ..., activity: _Optional[_Union[EnzymeActivityType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class PriceType(_message.Message):
     __slots__ = ("value", "unit", "currency")

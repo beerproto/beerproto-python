@@ -4,7 +4,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -55,4 +55,4 @@ class MashStepType(_message.Message):
     amount: _measureable_units_pb2.VolumeType
     step_temperature: _measureable_units_pb2.TemperatureType
     water_grain_ratio: _measureable_units_pb2.SpecificVolumeType
-    def __init__(self, id: _Optional[str] = ..., step_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping]] = ..., ramp_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping]] = ..., end_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., description: _Optional[str] = ..., infuse_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., start_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., end_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., name: _Optional[str] = ..., type: _Optional[_Union[MashStepUnit, str]] = ..., amount: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., step_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., water_grain_ratio: _Optional[_Union[_measureable_units_pb2.SpecificVolumeType, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., step_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., ramp_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., end_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., description: _Optional[str] = ..., infuse_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., start_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., end_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., name: _Optional[str] = ..., type: _Optional[_Union[MashStepUnit, str]] = ..., amount: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., step_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., water_grain_ratio: _Optional[_Union[_measureable_units_pb2.SpecificVolumeType, _Mapping[_Any, _Any]]] = ...) -> None: ...

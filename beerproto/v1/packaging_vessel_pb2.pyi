@@ -9,7 +9,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -61,7 +61,7 @@ class PackagingVesselBase(_message.Message):
     vessel_quantity: int
     description: str
     graphics: _containers.RepeatedCompositeFieldContainer[_packaging_graphic_pb2.PackagingGraphicType]
-    def __init__(self, name: _Optional[str] = ..., type: _Optional[_Union[PackagingVesselUnit, str]] = ..., vessel_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., vessel_quantity: _Optional[int] = ..., description: _Optional[str] = ..., graphics: _Optional[_Iterable[_Union[_packaging_graphic_pb2.PackagingGraphicType, _Mapping]]] = ...) -> None: ...
+    def __init__(self, name: _Optional[str] = ..., type: _Optional[_Union[PackagingVesselUnit, str]] = ..., vessel_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., vessel_quantity: _Optional[int] = ..., description: _Optional[str] = ..., graphics: _Optional[_Iterable[_Union[_packaging_graphic_pb2.PackagingGraphicType, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class PackagingVesselType(_message.Message):
     __slots__ = ("base", "id", "package_date", "step_time", "start_gravity", "end_gravity", "start_ph", "end_ph", "start_temperature", "end_temperature", "target_carbonation", "notes", "carbonation_step", "best_before")
@@ -93,4 +93,4 @@ class PackagingVesselType(_message.Message):
     notes: str
     carbonation_step: CarbonationStep
     best_before: _timestamp_pb2.Timestamp
-    def __init__(self, base: _Optional[_Union[PackagingVesselBase, _Mapping]] = ..., id: _Optional[str] = ..., package_date: _Optional[str] = ..., step_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping]] = ..., start_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., end_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., start_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., end_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., start_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., end_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping]] = ..., target_carbonation: _Optional[_Union[_measureable_units_pb2.CarbonationType, _Mapping]] = ..., notes: _Optional[str] = ..., carbonation_step: _Optional[_Union[CarbonationStep, str]] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[PackagingVesselBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., package_date: _Optional[str] = ..., step_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., start_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., end_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., start_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., end_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., start_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., end_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., target_carbonation: _Optional[_Union[_measureable_units_pb2.CarbonationType, _Mapping[_Any, _Any]]] = ..., notes: _Optional[str] = ..., carbonation_step: _Optional[_Union[CarbonationStep, str]] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ...) -> None: ...

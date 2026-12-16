@@ -4,7 +4,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -77,10 +77,10 @@ class StyleType(_message.Message):
     international_bitterness_units: _measureable_units_pb2.BitternessRangeType
     appearance: str
     overall_impression: str
-    def __init__(self, base: _Optional[_Union[StyleBase, _Mapping]] = ..., id: _Optional[str] = ..., aroma: _Optional[str] = ..., ingredients: _Optional[str] = ..., notes: _Optional[str] = ..., flavor: _Optional[str] = ..., mouthfeel: _Optional[str] = ..., final_gravity: _Optional[_Union[_measureable_units_pb2.GravityRangeType, _Mapping]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorRangeType, _Mapping]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityRangeType, _Mapping]] = ..., examples: _Optional[str] = ..., carbonation: _Optional[_Union[_measureable_units_pb2.CarbonationRangeType, _Mapping]] = ..., alcohol_by_volume: _Optional[_Union[_measureable_units_pb2.PercentRangeType, _Mapping]] = ..., international_bitterness_units: _Optional[_Union[_measureable_units_pb2.BitternessRangeType, _Mapping]] = ..., appearance: _Optional[str] = ..., overall_impression: _Optional[str] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[StyleBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., aroma: _Optional[str] = ..., ingredients: _Optional[str] = ..., notes: _Optional[str] = ..., flavor: _Optional[str] = ..., mouthfeel: _Optional[str] = ..., final_gravity: _Optional[_Union[_measureable_units_pb2.GravityRangeType, _Mapping[_Any, _Any]]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorRangeType, _Mapping[_Any, _Any]]] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityRangeType, _Mapping[_Any, _Any]]] = ..., examples: _Optional[str] = ..., carbonation: _Optional[_Union[_measureable_units_pb2.CarbonationRangeType, _Mapping[_Any, _Any]]] = ..., alcohol_by_volume: _Optional[_Union[_measureable_units_pb2.PercentRangeType, _Mapping[_Any, _Any]]] = ..., international_bitterness_units: _Optional[_Union[_measureable_units_pb2.BitternessRangeType, _Mapping[_Any, _Any]]] = ..., appearance: _Optional[str] = ..., overall_impression: _Optional[str] = ...) -> None: ...
 
 class RecipeStyleType(_message.Message):
     __slots__ = ("base",)
     BASE_FIELD_NUMBER: _ClassVar[int]
     base: StyleBase
-    def __init__(self, base: _Optional[_Union[StyleBase, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[StyleBase, _Mapping[_Any, _Any]]] = ...) -> None: ...

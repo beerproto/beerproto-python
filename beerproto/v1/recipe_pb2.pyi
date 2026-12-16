@@ -15,7 +15,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -94,7 +94,7 @@ class RecipeType(_message.Message):
     notes: str
     alcohol_by_volume: _measureable_units_pb2.PercentType
     apparent_attenuation: _measureable_units_pb2.PercentType
-    def __init__(self, id: _Optional[str] = ..., efficiency: _Optional[_Union[EfficiencyType, _Mapping]] = ..., style: _Optional[_Union[_style_pb2.RecipeStyleType, _Mapping]] = ..., ibu_estimate: _Optional[_Union[_hop_pb2.IBUEstimateType, _Mapping]] = ..., color_estimate: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping]] = ..., beer_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., name: _Optional[str] = ..., type: _Optional[_Union[RecipeUnit, str]] = ..., coauthor: _Optional[str] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., final_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., carbonation: _Optional[_Union[_measureable_units_pb2.CarbonationType, _Mapping]] = ..., fermentation: _Optional[_Union[_fermentation_pb2.FermentationProcedureType, _Mapping]] = ..., author: _Optional[str] = ..., ingredients: _Optional[_Union[IngredientsType, _Mapping]] = ..., mash: _Optional[_Union[_mash_pb2.MashProcedureType, _Mapping]] = ..., packaging: _Optional[_Union[_packaging_pb2.PackagingProcedureType, _Mapping]] = ..., boil: _Optional[_Union[_boil_pb2.BoilProcedureType, _Mapping]] = ..., taste: _Optional[_Union[TasteType, _Mapping]] = ..., calories_per_pint: _Optional[float] = ..., created: _Optional[str] = ..., batch_size: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., notes: _Optional[str] = ..., alcohol_by_volume: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., apparent_attenuation: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., efficiency: _Optional[_Union[EfficiencyType, _Mapping[_Any, _Any]]] = ..., style: _Optional[_Union[_style_pb2.RecipeStyleType, _Mapping[_Any, _Any]]] = ..., ibu_estimate: _Optional[_Union[_hop_pb2.IBUEstimateType, _Mapping[_Any, _Any]]] = ..., color_estimate: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping[_Any, _Any]]] = ..., beer_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., name: _Optional[str] = ..., type: _Optional[_Union[RecipeUnit, str]] = ..., coauthor: _Optional[str] = ..., original_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., final_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., carbonation: _Optional[_Union[_measureable_units_pb2.CarbonationType, _Mapping[_Any, _Any]]] = ..., fermentation: _Optional[_Union[_fermentation_pb2.FermentationProcedureType, _Mapping[_Any, _Any]]] = ..., author: _Optional[str] = ..., ingredients: _Optional[_Union[IngredientsType, _Mapping[_Any, _Any]]] = ..., mash: _Optional[_Union[_mash_pb2.MashProcedureType, _Mapping[_Any, _Any]]] = ..., packaging: _Optional[_Union[_packaging_pb2.PackagingProcedureType, _Mapping[_Any, _Any]]] = ..., boil: _Optional[_Union[_boil_pb2.BoilProcedureType, _Mapping[_Any, _Any]]] = ..., taste: _Optional[_Union[TasteType, _Mapping[_Any, _Any]]] = ..., calories_per_pint: _Optional[float] = ..., created: _Optional[str] = ..., batch_size: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., notes: _Optional[str] = ..., alcohol_by_volume: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., apparent_attenuation: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class EfficiencyType(_message.Message):
     __slots__ = ("conversion", "lauter", "mash", "brewhouse")
@@ -106,7 +106,7 @@ class EfficiencyType(_message.Message):
     lauter: _measureable_units_pb2.PercentType
     mash: _measureable_units_pb2.PercentType
     brewhouse: _measureable_units_pb2.PercentType
-    def __init__(self, conversion: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., lauter: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., mash: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., brewhouse: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ...) -> None: ...
+    def __init__(self, conversion: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., lauter: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., mash: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., brewhouse: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class IngredientsType(_message.Message):
     __slots__ = ("miscellaneous_additions", "culture_additions", "water_additions", "fermentable_additions", "hop_additions")
@@ -120,7 +120,7 @@ class IngredientsType(_message.Message):
     water_additions: _containers.RepeatedCompositeFieldContainer[_water_pb2.WaterAdditionType]
     fermentable_additions: _containers.RepeatedCompositeFieldContainer[_fermentable_pb2.FermentableAdditionType]
     hop_additions: _containers.RepeatedCompositeFieldContainer[_hop_pb2.HopAdditionType]
-    def __init__(self, miscellaneous_additions: _Optional[_Iterable[_Union[_misc_pb2.MiscellaneousAdditionType, _Mapping]]] = ..., culture_additions: _Optional[_Iterable[_Union[_culture_pb2.CultureAdditionType, _Mapping]]] = ..., water_additions: _Optional[_Iterable[_Union[_water_pb2.WaterAdditionType, _Mapping]]] = ..., fermentable_additions: _Optional[_Iterable[_Union[_fermentable_pb2.FermentableAdditionType, _Mapping]]] = ..., hop_additions: _Optional[_Iterable[_Union[_hop_pb2.HopAdditionType, _Mapping]]] = ...) -> None: ...
+    def __init__(self, miscellaneous_additions: _Optional[_Iterable[_Union[_misc_pb2.MiscellaneousAdditionType, _Mapping[_Any, _Any]]]] = ..., culture_additions: _Optional[_Iterable[_Union[_culture_pb2.CultureAdditionType, _Mapping[_Any, _Any]]]] = ..., water_additions: _Optional[_Iterable[_Union[_water_pb2.WaterAdditionType, _Mapping[_Any, _Any]]]] = ..., fermentable_additions: _Optional[_Iterable[_Union[_fermentable_pb2.FermentableAdditionType, _Mapping[_Any, _Any]]]] = ..., hop_additions: _Optional[_Iterable[_Union[_hop_pb2.HopAdditionType, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class TasteType(_message.Message):
     __slots__ = ("notes", "rating")

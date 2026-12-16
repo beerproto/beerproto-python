@@ -5,7 +5,7 @@ from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -23,4 +23,4 @@ class PackagingProcedureType(_message.Message):
     description: str
     notes: str
     packaging_vessels: _containers.RepeatedCompositeFieldContainer[_packaging_vessel_pb2.PackagingVesselType]
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., packaged_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., description: _Optional[str] = ..., notes: _Optional[str] = ..., packaging_vessels: _Optional[_Iterable[_Union[_packaging_vessel_pb2.PackagingVesselType, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., packaged_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., description: _Optional[str] = ..., notes: _Optional[str] = ..., packaging_vessels: _Optional[_Iterable[_Union[_packaging_vessel_pb2.PackagingVesselType, _Mapping[_Any, _Any]]]] = ...) -> None: ...

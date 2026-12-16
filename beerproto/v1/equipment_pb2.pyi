@@ -5,7 +5,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -40,7 +40,7 @@ class EquipmentBase(_message.Message):
     type: str
     form: EquipmentBaseForm
     maximum_volume: _measureable_units_pb2.VolumeType
-    def __init__(self, name: _Optional[str] = ..., type: _Optional[str] = ..., form: _Optional[_Union[EquipmentBaseForm, str]] = ..., maximum_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ...) -> None: ...
+    def __init__(self, name: _Optional[str] = ..., type: _Optional[str] = ..., form: _Optional[_Union[EquipmentBaseForm, str]] = ..., maximum_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class EquipmentItemType(_message.Message):
     __slots__ = ("base", "id", "notes", "boil_rate_per_hour", "drain_rate_per_minute", "specific_heat", "grain_absorption_rate", "weight", "loss", "efficiency", "transfer_loss")
@@ -66,7 +66,7 @@ class EquipmentItemType(_message.Message):
     loss: _measureable_units_pb2.VolumeType
     efficiency: _measureable_units_pb2.PercentType
     transfer_loss: _measureable_units_pb2.VolumeType
-    def __init__(self, base: _Optional[_Union[EquipmentBase, _Mapping]] = ..., id: _Optional[str] = ..., notes: _Optional[str] = ..., boil_rate_per_hour: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., drain_rate_per_minute: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., specific_heat: _Optional[_Union[_measureable_units_pb2.SpecificHeatType, _Mapping]] = ..., grain_absorption_rate: _Optional[_Union[_measureable_units_pb2.SpecificVolumeType, _Mapping]] = ..., weight: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., transfer_loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[EquipmentBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., notes: _Optional[str] = ..., boil_rate_per_hour: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., drain_rate_per_minute: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., specific_heat: _Optional[_Union[_measureable_units_pb2.SpecificHeatType, _Mapping[_Any, _Any]]] = ..., grain_absorption_rate: _Optional[_Union[_measureable_units_pb2.SpecificVolumeType, _Mapping[_Any, _Any]]] = ..., weight: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., transfer_loss: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class VesselUse(_message.Message):
     __slots__ = ("item_id", "job", "volume")
@@ -76,7 +76,7 @@ class VesselUse(_message.Message):
     item_id: str
     job: EquipmentBaseForm
     volume: _measureable_units_pb2.VolumeType
-    def __init__(self, item_id: _Optional[str] = ..., job: _Optional[_Union[EquipmentBaseForm, str]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ...) -> None: ...
+    def __init__(self, item_id: _Optional[str] = ..., job: _Optional[_Union[EquipmentBaseForm, str]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class EquipmentType(_message.Message):
     __slots__ = ("id", "name", "equipment_items", "brewhouse_efficiency")
@@ -88,4 +88,4 @@ class EquipmentType(_message.Message):
     name: str
     equipment_items: _containers.RepeatedCompositeFieldContainer[EquipmentItemType]
     brewhouse_efficiency: _measureable_units_pb2.PercentType
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., equipment_items: _Optional[_Iterable[_Union[EquipmentItemType, _Mapping]]] = ..., brewhouse_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., equipment_items: _Optional[_Iterable[_Union[EquipmentItemType, _Mapping[_Any, _Any]]]] = ..., brewhouse_efficiency: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ...) -> None: ...

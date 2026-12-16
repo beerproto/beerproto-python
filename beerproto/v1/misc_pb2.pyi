@@ -9,7 +9,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -56,7 +56,7 @@ class MiscellaneousType(_message.Message):
     use_for: str
     notes: str
     inventory: MiscellaneousInventoryType
-    def __init__(self, base: _Optional[_Union[MiscellaneousBase, _Mapping]] = ..., id: _Optional[str] = ..., use_for: _Optional[str] = ..., notes: _Optional[str] = ..., inventory: _Optional[_Union[MiscellaneousInventoryType, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[MiscellaneousBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., use_for: _Optional[str] = ..., notes: _Optional[str] = ..., inventory: _Optional[_Union[MiscellaneousInventoryType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class MiscellaneousAdditionType(_message.Message):
     __slots__ = ("base", "id", "timing", "mass", "unit", "volume", "unit_price")
@@ -74,13 +74,13 @@ class MiscellaneousAdditionType(_message.Message):
     unit: _measureable_units_pb2.UnitType
     volume: _measureable_units_pb2.VolumeType
     unit_price: _measureable_units_pb2.PriceType
-    def __init__(self, base: _Optional[_Union[MiscellaneousBase, _Mapping]] = ..., id: _Optional[str] = ..., timing: _Optional[_Union[_timing_pb2.TimingType, _Mapping]] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., unit: _Optional[_Union[_measureable_units_pb2.UnitType, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[MiscellaneousBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., timing: _Optional[_Union[_timing_pb2.TimingType, _Mapping[_Any, _Any]]] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., unit: _Optional[_Union[_measureable_units_pb2.UnitType, _Mapping[_Any, _Any]]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class MiscellaneousInventoryType(_message.Message):
     __slots__ = ("lots",)
     LOTS_FIELD_NUMBER: _ClassVar[int]
     lots: _containers.RepeatedCompositeFieldContainer[MiscellaneousLotType]
-    def __init__(self, lots: _Optional[_Iterable[_Union[MiscellaneousLotType, _Mapping]]] = ...) -> None: ...
+    def __init__(self, lots: _Optional[_Iterable[_Union[MiscellaneousLotType, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class MiscellaneousLotType(_message.Message):
     __slots__ = ("id", "lot_code", "received_on", "note", "mass", "unit", "volume", "best_before", "unit_price")
@@ -102,4 +102,4 @@ class MiscellaneousLotType(_message.Message):
     volume: _measureable_units_pb2.VolumeType
     best_before: _timestamp_pb2.Timestamp
     unit_price: _measureable_units_pb2.PriceType
-    def __init__(self, id: _Optional[str] = ..., lot_code: _Optional[str] = ..., received_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., note: _Optional[str] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., unit: _Optional[_Union[_measureable_units_pb2.UnitType, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., lot_code: _Optional[str] = ..., received_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., note: _Optional[str] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., unit: _Optional[_Union[_measureable_units_pb2.UnitType, _Mapping[_Any, _Any]]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping[_Any, _Any]]] = ...) -> None: ...

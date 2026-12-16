@@ -70,7 +70,7 @@ SRM_27: SRM
 SRM_28: SRM
 SRM_29: SRM
 SRM_30: SRM
-COLOR_FIELD_NUMBER: _ClassVar[int]
+COLOR_FIELD_NUMBER: int
 color: _descriptor.FieldDescriptor
 
 class Color(_message.Message):

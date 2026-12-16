@@ -9,7 +9,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -91,7 +91,7 @@ class FermentableBase(_message.Message):
     diastatic_power: _measureable_units_pb2.DiastaticPowerType
     di_ph: _measureable_units_pb2.AcidityType
     buffering_capacity: _measureable_units_pb2.BufferingCapacityType
-    def __init__(self, type: _Optional[_Union[FermentableBaseType, str]] = ..., origin: _Optional[str] = ..., grain_group: _Optional[_Union[GrainGroup, str]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping]] = ..., name: _Optional[str] = ..., producer: _Optional[str] = ..., product_id: _Optional[str] = ..., diastatic_power: _Optional[_Union[_measureable_units_pb2.DiastaticPowerType, _Mapping]] = ..., di_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., buffering_capacity: _Optional[_Union[_measureable_units_pb2.BufferingCapacityType, _Mapping]] = ..., **kwargs) -> None: ...
+    def __init__(self, type: _Optional[_Union[FermentableBaseType, str]] = ..., origin: _Optional[str] = ..., grain_group: _Optional[_Union[GrainGroup, str]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping[_Any, _Any]]] = ..., name: _Optional[str] = ..., producer: _Optional[str] = ..., product_id: _Optional[str] = ..., diastatic_power: _Optional[_Union[_measureable_units_pb2.DiastaticPowerType, _Mapping[_Any, _Any]]] = ..., di_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., buffering_capacity: _Optional[_Union[_measureable_units_pb2.BufferingCapacityType, _Mapping[_Any, _Any]]] = ..., **kwargs) -> None: ...
 
 class FermentableType(_message.Message):
     __slots__ = ("base", "id", "max_in_batch", "recommend_mash", "protein", "alpha_amylase", "diastatic_power", "moisture", "inventory", "kolbach_index", "glassy", "plump", "half", "mealy", "thru", "friability", "di_ph", "viscosity", "dms_p", "fan", "fermentability", "beta_glucan", "notes", "buffering_capacity")
@@ -143,7 +143,7 @@ class FermentableType(_message.Message):
     beta_glucan: _measureable_units_pb2.ConcentrationType
     notes: str
     buffering_capacity: _measureable_units_pb2.BufferingCapacityType
-    def __init__(self, base: _Optional[_Union[FermentableBase, _Mapping]] = ..., id: _Optional[str] = ..., max_in_batch: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., recommend_mash: _Optional[bool] = ..., protein: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., alpha_amylase: _Optional[_Union[_measureable_units_pb2.EnzymeActivityType, _Mapping]] = ..., diastatic_power: _Optional[_Union[_measureable_units_pb2.DiastaticPowerType, _Mapping]] = ..., moisture: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., inventory: _Optional[_Union[FermentableInventoryType, _Mapping]] = ..., kolbach_index: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., glassy: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., plump: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., half: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., mealy: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., thru: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., friability: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., di_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., viscosity: _Optional[_Union[_measureable_units_pb2.ViscosityType, _Mapping]] = ..., dms_p: _Optional[_Union[_measureable_units_pb2.ConcentrationType, _Mapping]] = ..., fan: _Optional[_Union[_measureable_units_pb2.ConcentrationType, _Mapping]] = ..., fermentability: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., beta_glucan: _Optional[_Union[_measureable_units_pb2.ConcentrationType, _Mapping]] = ..., notes: _Optional[str] = ..., buffering_capacity: _Optional[_Union[_measureable_units_pb2.BufferingCapacityType, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[FermentableBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., max_in_batch: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., recommend_mash: _Optional[bool] = ..., protein: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., alpha_amylase: _Optional[_Union[_measureable_units_pb2.EnzymeActivityType, _Mapping[_Any, _Any]]] = ..., diastatic_power: _Optional[_Union[_measureable_units_pb2.DiastaticPowerType, _Mapping[_Any, _Any]]] = ..., moisture: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., inventory: _Optional[_Union[FermentableInventoryType, _Mapping[_Any, _Any]]] = ..., kolbach_index: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., glassy: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., plump: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., half: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., mealy: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., thru: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., friability: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., di_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., viscosity: _Optional[_Union[_measureable_units_pb2.ViscosityType, _Mapping[_Any, _Any]]] = ..., dms_p: _Optional[_Union[_measureable_units_pb2.ConcentrationType, _Mapping[_Any, _Any]]] = ..., fan: _Optional[_Union[_measureable_units_pb2.ConcentrationType, _Mapping[_Any, _Any]]] = ..., fermentability: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., beta_glucan: _Optional[_Union[_measureable_units_pb2.ConcentrationType, _Mapping[_Any, _Any]]] = ..., notes: _Optional[str] = ..., buffering_capacity: _Optional[_Union[_measureable_units_pb2.BufferingCapacityType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class FermentableAdditionType(_message.Message):
     __slots__ = ("base", "id", "timing", "mass", "volume", "unit_price")
@@ -159,7 +159,7 @@ class FermentableAdditionType(_message.Message):
     mass: _measureable_units_pb2.MassType
     volume: _measureable_units_pb2.VolumeType
     unit_price: _measureable_units_pb2.PriceType
-    def __init__(self, base: _Optional[_Union[FermentableBase, _Mapping]] = ..., id: _Optional[str] = ..., timing: _Optional[_Union[_timing_pb2.TimingType, _Mapping]] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping]] = ...) -> None: ...
+    def __init__(self, base: _Optional[_Union[FermentableBase, _Mapping[_Any, _Any]]] = ..., id: _Optional[str] = ..., timing: _Optional[_Union[_timing_pb2.TimingType, _Mapping[_Any, _Any]]] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class YieldType(_message.Message):
     __slots__ = ("fine_grind", "coarse_grind", "fine_coarse_difference", "potential")
@@ -171,13 +171,13 @@ class YieldType(_message.Message):
     coarse_grind: _measureable_units_pb2.PercentType
     fine_coarse_difference: _measureable_units_pb2.PercentType
     potential: _measureable_units_pb2.GravityType
-    def __init__(self, fine_grind: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., coarse_grind: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., fine_coarse_difference: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., potential: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ...) -> None: ...
+    def __init__(self, fine_grind: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., coarse_grind: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., fine_coarse_difference: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., potential: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class FermentableInventoryType(_message.Message):
     __slots__ = ("lots",)
     LOTS_FIELD_NUMBER: _ClassVar[int]
     lots: _containers.RepeatedCompositeFieldContainer[FermentableLotType]
-    def __init__(self, lots: _Optional[_Iterable[_Union[FermentableLotType, _Mapping]]] = ...) -> None: ...
+    def __init__(self, lots: _Optional[_Iterable[_Union[FermentableLotType, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class FermentableLotType(_message.Message):
     __slots__ = ("id", "lot_code", "received_on", "note", "mass", "volume", "best_before", "lot_potential", "crush", "moisture", "color", "unit_price")
@@ -205,4 +205,4 @@ class FermentableLotType(_message.Message):
     moisture: _measureable_units_pb2.PercentType
     color: _measureable_units_pb2.ColorType
     unit_price: _measureable_units_pb2.PriceType
-    def __init__(self, id: _Optional[str] = ..., lot_code: _Optional[str] = ..., received_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., note: _Optional[str] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping]] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., lot_potential: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., crush: _Optional[_Union[GrainCrush, str]] = ..., moisture: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., lot_code: _Optional[str] = ..., received_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., note: _Optional[str] = ..., mass: _Optional[_Union[_measureable_units_pb2.MassType, _Mapping[_Any, _Any]]] = ..., volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., best_before: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., lot_potential: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., crush: _Optional[_Union[GrainCrush, str]] = ..., moisture: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping[_Any, _Any]]] = ..., unit_price: _Optional[_Union[_measureable_units_pb2.PriceType, _Mapping[_Any, _Any]]] = ...) -> None: ...

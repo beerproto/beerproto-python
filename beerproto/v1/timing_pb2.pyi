@@ -3,7 +3,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -40,4 +40,4 @@ class TimingType(_message.Message):
     ph: _measureable_units_pb2.AcidityType
     step: int
     use: UseType
-    def __init__(self, time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping]] = ..., duration: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping]] = ..., continuous: _Optional[bool] = ..., specific_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping]] = ..., ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping]] = ..., step: _Optional[int] = ..., use: _Optional[_Union[UseType, str]] = ...) -> None: ...
+    def __init__(self, time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., duration: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., continuous: _Optional[bool] = ..., specific_gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., step: _Optional[int] = ..., use: _Optional[_Union[UseType, str]] = ...) -> None: ...
