@@ -268,7 +268,7 @@ class CulturePitchRate(_message.Message):
     def __init__(self, target_pitch_rate_cells: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping[_Any, _Any]]] = ..., cells_available: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping[_Any, _Any]]] = ..., difference: _Optional[_Union[_measureable_units_pb2.CellCountType, _Mapping[_Any, _Any]]] = ..., pitch_rate_as_is: _Optional[_Union[_measureable_units_pb2.PitchRateType, _Mapping[_Any, _Any]]] = ..., viability: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class Log(_message.Message):
-    __slots__ = ("id", "date", "notes", "status", "gravity", "temperature", "taste")
+    __slots__ = ("id", "date", "notes", "status", "gravity", "temperature", "taste", "author_user_id", "author_name")
     ID_FIELD_NUMBER: _ClassVar[int]
     DATE_FIELD_NUMBER: _ClassVar[int]
     NOTES_FIELD_NUMBER: _ClassVar[int]
@@ -276,6 +276,8 @@ class Log(_message.Message):
     GRAVITY_FIELD_NUMBER: _ClassVar[int]
     TEMPERATURE_FIELD_NUMBER: _ClassVar[int]
     TASTE_FIELD_NUMBER: _ClassVar[int]
+    AUTHOR_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    AUTHOR_NAME_FIELD_NUMBER: _ClassVar[int]
     id: str
     date: _timestamp_pb2.Timestamp
     notes: str
@@ -283,7 +285,9 @@ class Log(_message.Message):
     gravity: _measureable_units_pb2.GravityType
     temperature: _measureable_units_pb2.TemperatureType
     taste: Taste
-    def __init__(self, id: _Optional[str] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., notes: _Optional[str] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., taste: _Optional[_Union[Taste, _Mapping[_Any, _Any]]] = ...) -> None: ...
+    author_user_id: str
+    author_name: str
+    def __init__(self, id: _Optional[str] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., notes: _Optional[str] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., gravity: _Optional[_Union[_measureable_units_pb2.GravityType, _Mapping[_Any, _Any]]] = ..., temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., taste: _Optional[_Union[Taste, _Mapping[_Any, _Any]]] = ..., author_user_id: _Optional[str] = ..., author_name: _Optional[str] = ...) -> None: ...
 
 class Taste(_message.Message):
     __slots__ = ("rating", "notes", "bitterness", "sweetness", "body", "aroma")
