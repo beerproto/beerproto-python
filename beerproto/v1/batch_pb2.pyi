@@ -124,7 +124,14 @@ class Batch(_message.Message):
     def __init__(self, id: _Optional[str] = ..., recipe_id: _Optional[str] = ..., name: _Optional[str] = ..., batch: _Optional[int] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., status: _Optional[_Union[BatchStatusType, str]] = ..., equipment: _Optional[_Union[_equipment_pb2.EquipmentType, _Mapping[_Any, _Any]]] = ..., starters: _Optional[_Iterable[_Union[Starter, _Mapping[_Any, _Any]]]] = ..., water_adjustment_strategy: _Optional[_Union[WaterAdjustmentStrategyType, str]] = ..., fermentation_profile: _Optional[_Union[FermentationProfile, _Mapping[_Any, _Any]]] = ..., measurements: _Optional[_Union[Measurements, _Mapping[_Any, _Any]]] = ..., logs: _Optional[_Iterable[_Union[Log, _Mapping[_Any, _Any]]]] = ..., notes: _Optional[str] = ..., rating: _Optional[float] = ..., wine_style: _Optional[_Union[WineStyleType, str]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping[_Any, _Any]]]] = ..., turns: _Optional[_Iterable[_Union[BrewTurn, _Mapping[_Any, _Any]]]] = ..., transfers: _Optional[_Iterable[_Union[VesselTransfer, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class BrewTurn(_message.Message):
-    __slots__ = ("id", "brew_date", "vessel_uses", "brew_step", "measurements", "status", "mash_acid_additions", "estimates", "brew_step_key")
+    __slots__ = ("id", "brew_date", "vessel_uses", "brew_step", "measurements", "status", "mash_acid_additions", "estimates", "brew_step_key", "additions_ticked_at")
+    class AdditionsTickedAtEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: _timestamp_pb2.Timestamp
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ...) -> None: ...
     ID_FIELD_NUMBER: _ClassVar[int]
     BREW_DATE_FIELD_NUMBER: _ClassVar[int]
     VESSEL_USES_FIELD_NUMBER: _ClassVar[int]
@@ -134,6 +141,7 @@ class BrewTurn(_message.Message):
     MASH_ACID_ADDITIONS_FIELD_NUMBER: _ClassVar[int]
     ESTIMATES_FIELD_NUMBER: _ClassVar[int]
     BREW_STEP_KEY_FIELD_NUMBER: _ClassVar[int]
+    ADDITIONS_TICKED_AT_FIELD_NUMBER: _ClassVar[int]
     id: str
     brew_date: _timestamp_pb2.Timestamp
     vessel_uses: _containers.RepeatedCompositeFieldContainer[_equipment_pb2.VesselUse]
@@ -143,7 +151,8 @@ class BrewTurn(_message.Message):
     mash_acid_additions: _containers.RepeatedCompositeFieldContainer[MashAcidAddition]
     estimates: Estimates
     brew_step_key: str
-    def __init__(self, id: _Optional[str] = ..., brew_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping[_Any, _Any]]]] = ..., brew_step: _Optional[int] = ..., measurements: _Optional[_Union[BrewTurnMeasurements, _Mapping[_Any, _Any]]] = ..., status: _Optional[_Union[BrewTurnStatus, str]] = ..., mash_acid_additions: _Optional[_Iterable[_Union[MashAcidAddition, _Mapping[_Any, _Any]]]] = ..., estimates: _Optional[_Union[Estimates, _Mapping[_Any, _Any]]] = ..., brew_step_key: _Optional[str] = ...) -> None: ...
+    additions_ticked_at: _containers.MessageMap[str, _timestamp_pb2.Timestamp]
+    def __init__(self, id: _Optional[str] = ..., brew_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., vessel_uses: _Optional[_Iterable[_Union[_equipment_pb2.VesselUse, _Mapping[_Any, _Any]]]] = ..., brew_step: _Optional[int] = ..., measurements: _Optional[_Union[BrewTurnMeasurements, _Mapping[_Any, _Any]]] = ..., status: _Optional[_Union[BrewTurnStatus, str]] = ..., mash_acid_additions: _Optional[_Iterable[_Union[MashAcidAddition, _Mapping[_Any, _Any]]]] = ..., estimates: _Optional[_Union[Estimates, _Mapping[_Any, _Any]]] = ..., brew_step_key: _Optional[str] = ..., additions_ticked_at: _Optional[_Mapping[str, _timestamp_pb2.Timestamp]] = ...) -> None: ...
 
 class BrewTurnMeasurements(_message.Message):
     __slots__ = ("boil_volume", "pre_boil_volume", "post_boil_kettle_volume", "boil_off_per_hour", "fermenter_volume", "first_wort_gravity", "pre_boil_gravity", "post_boil_gravity", "original_gravity", "conversion_efficiency", "lauter_efficiency", "mash_efficiency", "brewhouse_efficiency", "mash_ph", "boil_time")
