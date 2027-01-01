@@ -13,6 +13,19 @@ from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Un
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
+class Cereal(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    CEREAL_UNSPECIFIED: _ClassVar[Cereal]
+    CEREAL_BARLEY: _ClassVar[Cereal]
+    CEREAL_WHEAT: _ClassVar[Cereal]
+    CEREAL_RYE: _ClassVar[Cereal]
+    CEREAL_OATS: _ClassVar[Cereal]
+    CEREAL_CORN: _ClassVar[Cereal]
+    CEREAL_RICE: _ClassVar[Cereal]
+    CEREAL_SORGHUM: _ClassVar[Cereal]
+    CEREAL_MILLET: _ClassVar[Cereal]
+    CEREAL_BUCKWHEAT: _ClassVar[Cereal]
+
 class GrainCrush(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     GRAIN_CRUSH_UNSPECIFIED: _ClassVar[GrainCrush]
@@ -44,6 +57,16 @@ class GrainGroup(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     GRAIN_GROUP_SMOKED: _ClassVar[GrainGroup]
     GRAIN_GROUP_ADJUNCT: _ClassVar[GrainGroup]
     GRAIN_GROUP_ACIDULATED: _ClassVar[GrainGroup]
+CEREAL_UNSPECIFIED: Cereal
+CEREAL_BARLEY: Cereal
+CEREAL_WHEAT: Cereal
+CEREAL_RYE: Cereal
+CEREAL_OATS: Cereal
+CEREAL_CORN: Cereal
+CEREAL_RICE: Cereal
+CEREAL_SORGHUM: Cereal
+CEREAL_MILLET: Cereal
+CEREAL_BUCKWHEAT: Cereal
 GRAIN_CRUSH_UNSPECIFIED: GrainCrush
 GRAIN_CRUSH_UNCRUSHED: GrainCrush
 GRAIN_CRUSH_COARSE: GrainCrush
@@ -69,7 +92,7 @@ GRAIN_GROUP_ADJUNCT: GrainGroup
 GRAIN_GROUP_ACIDULATED: GrainGroup
 
 class FermentableBase(_message.Message):
-    __slots__ = ("type", "origin", "grain_group", "color", "name", "producer", "product_id", "diastatic_power", "di_ph", "buffering_capacity")
+    __slots__ = ("type", "origin", "grain_group", "color", "name", "producer", "product_id", "diastatic_power", "di_ph", "buffering_capacity", "cereal")
     TYPE_FIELD_NUMBER: _ClassVar[int]
     ORIGIN_FIELD_NUMBER: _ClassVar[int]
     GRAIN_GROUP_FIELD_NUMBER: _ClassVar[int]
@@ -81,6 +104,7 @@ class FermentableBase(_message.Message):
     DIASTATIC_POWER_FIELD_NUMBER: _ClassVar[int]
     DI_PH_FIELD_NUMBER: _ClassVar[int]
     BUFFERING_CAPACITY_FIELD_NUMBER: _ClassVar[int]
+    CEREAL_FIELD_NUMBER: _ClassVar[int]
     type: FermentableBaseType
     origin: str
     grain_group: GrainGroup
@@ -91,7 +115,8 @@ class FermentableBase(_message.Message):
     diastatic_power: _measureable_units_pb2.DiastaticPowerType
     di_ph: _measureable_units_pb2.AcidityType
     buffering_capacity: _measureable_units_pb2.BufferingCapacityType
-    def __init__(self, type: _Optional[_Union[FermentableBaseType, str]] = ..., origin: _Optional[str] = ..., grain_group: _Optional[_Union[GrainGroup, str]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping[_Any, _Any]]] = ..., name: _Optional[str] = ..., producer: _Optional[str] = ..., product_id: _Optional[str] = ..., diastatic_power: _Optional[_Union[_measureable_units_pb2.DiastaticPowerType, _Mapping[_Any, _Any]]] = ..., di_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., buffering_capacity: _Optional[_Union[_measureable_units_pb2.BufferingCapacityType, _Mapping[_Any, _Any]]] = ..., **kwargs) -> None: ...
+    cereal: Cereal
+    def __init__(self, type: _Optional[_Union[FermentableBaseType, str]] = ..., origin: _Optional[str] = ..., grain_group: _Optional[_Union[GrainGroup, str]] = ..., color: _Optional[_Union[_measureable_units_pb2.ColorType, _Mapping[_Any, _Any]]] = ..., name: _Optional[str] = ..., producer: _Optional[str] = ..., product_id: _Optional[str] = ..., diastatic_power: _Optional[_Union[_measureable_units_pb2.DiastaticPowerType, _Mapping[_Any, _Any]]] = ..., di_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., buffering_capacity: _Optional[_Union[_measureable_units_pb2.BufferingCapacityType, _Mapping[_Any, _Any]]] = ..., cereal: _Optional[_Union[Cereal, str]] = ..., **kwargs) -> None: ...
 
 class FermentableType(_message.Message):
     __slots__ = ("base", "id", "max_in_batch", "recommend_mash", "protein", "alpha_amylase", "diastatic_power", "moisture", "inventory", "kolbach_index", "glassy", "plump", "half", "mealy", "thru", "friability", "di_ph", "viscosity", "dms_p", "fan", "fermentability", "beta_glucan", "notes", "buffering_capacity")

@@ -28,7 +28,7 @@ MASH_STEP_UNIT_DRAIN_MASH_TUN: MashStepUnit
 MASH_STEP_UNIT_SPARGE: MashStepUnit
 
 class MashStepType(_message.Message):
-    __slots__ = ("id", "step_time", "ramp_time", "end_temperature", "description", "infuse_temperature", "start_ph", "end_ph", "name", "type", "amount", "step_temperature", "water_grain_ratio")
+    __slots__ = ("id", "step_time", "ramp_time", "end_temperature", "description", "infuse_temperature", "start_ph", "end_ph", "name", "type", "amount", "step_temperature", "water_grain_ratio", "decoction")
     ID_FIELD_NUMBER: _ClassVar[int]
     STEP_TIME_FIELD_NUMBER: _ClassVar[int]
     RAMP_TIME_FIELD_NUMBER: _ClassVar[int]
@@ -42,6 +42,7 @@ class MashStepType(_message.Message):
     AMOUNT_FIELD_NUMBER: _ClassVar[int]
     STEP_TEMPERATURE_FIELD_NUMBER: _ClassVar[int]
     WATER_GRAIN_RATIO_FIELD_NUMBER: _ClassVar[int]
+    DECOCTION_FIELD_NUMBER: _ClassVar[int]
     id: str
     step_time: _measureable_units_pb2.TimeType
     ramp_time: _measureable_units_pb2.TimeType
@@ -55,4 +56,17 @@ class MashStepType(_message.Message):
     amount: _measureable_units_pb2.VolumeType
     step_temperature: _measureable_units_pb2.TemperatureType
     water_grain_ratio: _measureable_units_pb2.SpecificVolumeType
-    def __init__(self, id: _Optional[str] = ..., step_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., ramp_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., end_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., description: _Optional[str] = ..., infuse_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., start_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., end_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., name: _Optional[str] = ..., type: _Optional[_Union[MashStepUnit, str]] = ..., amount: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., step_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., water_grain_ratio: _Optional[_Union[_measureable_units_pb2.SpecificVolumeType, _Mapping[_Any, _Any]]] = ...) -> None: ...
+    decoction: DecoctionType
+    def __init__(self, id: _Optional[str] = ..., step_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., ramp_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., end_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., description: _Optional[str] = ..., infuse_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., start_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., end_ph: _Optional[_Union[_measureable_units_pb2.AcidityType, _Mapping[_Any, _Any]]] = ..., name: _Optional[str] = ..., type: _Optional[_Union[MashStepUnit, str]] = ..., amount: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., step_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., water_grain_ratio: _Optional[_Union[_measureable_units_pb2.SpecificVolumeType, _Mapping[_Any, _Any]]] = ..., decoction: _Optional[_Union[DecoctionType, _Mapping[_Any, _Any]]] = ...) -> None: ...
+
+class DecoctionType(_message.Message):
+    __slots__ = ("portion", "rest_temperature", "rest_time", "boil_time")
+    PORTION_FIELD_NUMBER: _ClassVar[int]
+    REST_TEMPERATURE_FIELD_NUMBER: _ClassVar[int]
+    REST_TIME_FIELD_NUMBER: _ClassVar[int]
+    BOIL_TIME_FIELD_NUMBER: _ClassVar[int]
+    portion: _measureable_units_pb2.PercentType
+    rest_temperature: _measureable_units_pb2.TemperatureType
+    rest_time: _measureable_units_pb2.TimeType
+    boil_time: _measureable_units_pb2.TimeType
+    def __init__(self, portion: _Optional[_Union[_measureable_units_pb2.PercentType, _Mapping[_Any, _Any]]] = ..., rest_temperature: _Optional[_Union[_measureable_units_pb2.TemperatureType, _Mapping[_Any, _Any]]] = ..., rest_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ..., boil_time: _Optional[_Union[_measureable_units_pb2.TimeType, _Mapping[_Any, _Any]]] = ...) -> None: ...

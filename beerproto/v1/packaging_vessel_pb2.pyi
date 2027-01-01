@@ -48,20 +48,22 @@ CARBONATION_STEP_SPUNDING: CarbonationStep
 CARBONATION_STEP_NATURAL_CONDITIONING: CarbonationStep
 
 class PackagingVesselBase(_message.Message):
-    __slots__ = ("name", "type", "vessel_volume", "vessel_quantity", "description", "graphics")
+    __slots__ = ("name", "type", "vessel_volume", "vessel_quantity", "description", "graphics", "max_carbonation")
     NAME_FIELD_NUMBER: _ClassVar[int]
     TYPE_FIELD_NUMBER: _ClassVar[int]
     VESSEL_VOLUME_FIELD_NUMBER: _ClassVar[int]
     VESSEL_QUANTITY_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     GRAPHICS_FIELD_NUMBER: _ClassVar[int]
+    MAX_CARBONATION_FIELD_NUMBER: _ClassVar[int]
     name: str
     type: PackagingVesselUnit
     vessel_volume: _measureable_units_pb2.VolumeType
     vessel_quantity: int
     description: str
     graphics: _containers.RepeatedCompositeFieldContainer[_packaging_graphic_pb2.PackagingGraphicType]
-    def __init__(self, name: _Optional[str] = ..., type: _Optional[_Union[PackagingVesselUnit, str]] = ..., vessel_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., vessel_quantity: _Optional[int] = ..., description: _Optional[str] = ..., graphics: _Optional[_Iterable[_Union[_packaging_graphic_pb2.PackagingGraphicType, _Mapping[_Any, _Any]]]] = ...) -> None: ...
+    max_carbonation: _measureable_units_pb2.CarbonationType
+    def __init__(self, name: _Optional[str] = ..., type: _Optional[_Union[PackagingVesselUnit, str]] = ..., vessel_volume: _Optional[_Union[_measureable_units_pb2.VolumeType, _Mapping[_Any, _Any]]] = ..., vessel_quantity: _Optional[int] = ..., description: _Optional[str] = ..., graphics: _Optional[_Iterable[_Union[_packaging_graphic_pb2.PackagingGraphicType, _Mapping[_Any, _Any]]]] = ..., max_carbonation: _Optional[_Union[_measureable_units_pb2.CarbonationType, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class PackagingVesselType(_message.Message):
     __slots__ = ("base", "id", "package_date", "step_time", "start_gravity", "end_gravity", "start_ph", "end_ph", "start_temperature", "end_temperature", "target_carbonation", "notes", "carbonation_step", "best_before")
